@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { isEmail, isPhone, asset } from "../lib";
 import { track } from "../consent";
+import type { Product } from "../products";
 
 type Props = {
   onClose: () => void;
@@ -10,6 +11,10 @@ type Props = {
   inline?: boolean;
   /** hide the "Speak to an expert" panel */
   plain?: boolean;
+  /** form heading, when it is not the general demo form */
+  title?: string;
+  /** product the lead is asking about; saved with the lead */
+  product?: Product;
 };
 
 const empty = {
@@ -20,7 +25,7 @@ const empty = {
   message: "",
 };
 
-export function EarlyAccessModal({ onClose, variant = "register", inline = false, plain = false }: Props) {
+export function EarlyAccessModal({ onClose, variant = "register", inline = false, plain = false, title = "Book your personal demo", product }: Props) {
   const founders = variant === "founders";
   const titleId = useId();
   const nameRef = useRef<HTMLInputElement>(null);
@@ -119,7 +124,7 @@ export function EarlyAccessModal({ onClose, variant = "register", inline = false
           property: founders ? "Note to founders" : fields.property.trim(),
           message: founders
             ? fields.message.trim()
-            : [ptype && `Type: ${ptype}`, rooms && `Rooms: ${rooms}`, fields.message.trim()].filter(Boolean).join(" · "),
+            : [product && `Product: ${product.name}`, ptype && `Type: ${ptype}`, rooms && `Rooms: ${rooms}`, fields.message.trim()].filter(Boolean).join(" · "),
         }),
       });
       const payload = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string };
@@ -128,7 +133,7 @@ export function EarlyAccessModal({ onClose, variant = "register", inline = false
         setSending(false);
         return;
       }
-      track(founders ? "founders_note" : "generate_lead", { form: founders ? "founders" : "demo" });
+      track(founders ? "founders_note" : "generate_lead", { form: founders ? "founders" : product?.slug ?? "demo" });
       setDone(true);
     } catch {
       setError("We couldn’t save that. Please try again.");
@@ -240,7 +245,7 @@ export function EarlyAccessModal({ onClose, variant = "register", inline = false
               </>
             ) : (
               <>
-                <p className="m4-lead-h">Book your personal demo</p>
+                <p className="m4-lead-h">{title}</p>
                 <h2 id={titleId} className="mh-form-title">Name and a way to reach you. Everything else can wait.</h2>
               </>
             )}

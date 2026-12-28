@@ -6,6 +6,7 @@ import { StoreProvider } from "./store";
 import { ToastProvider } from "./ui";
 
 export { FAQ } from "./faq";
+export { PRODUCTS } from "./products";
 
 /** Renders a public route to HTML at build time so crawlers get real content without running JavaScript. */
 export function render(url: string) {

@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
 import "../landing.css";
 import { asset } from "../lib";
 import { SiteFooter } from "../SiteFooter";
+import { SiteHeader } from "../SiteHeader";
 import { openCookieSettings } from "../consent";
 
 const CONTACT = "hello.mehmaaan@gmail.com";
@@ -33,12 +33,7 @@ export function DataPolicyPage() {
   return (
     <div className="mh">
       <div className="mh-bar">Mehmaaan Nawazi, reimagined</div>
-      <header className="mh-header">
-        <nav className="mh-nav">
-          <Link to="/" className="mh-brand"><span className="mh-mark">म</span><span>mehmaaan</span></Link>
-          <Link className="mh-btn mh-btn-head" to="/demo">Book a demo ↗</Link>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main className="mh-data">
         <section className="mh-data-hero">

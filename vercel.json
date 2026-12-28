@@ -76,6 +76,38 @@
       "destination": "/mehmaaan/demo.html"
     },
     {
+      "source": "/products/welcome",
+      "destination": "/mehmaaan/products/welcome.html"
+    },
+    {
+      "source": "/products/experience-book",
+      "destination": "/mehmaaan/products/experience-book.html"
+    },
+    {
+      "source": "/products/crm",
+      "destination": "/mehmaaan/products/crm.html"
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/mehmaaan/how-it-works.html"
+    },
+    {
+      "source": "/mehmaaan/products/welcome",
+      "destination": "/mehmaaan/products/welcome.html"
+    },
+    {
+      "source": "/mehmaaan/products/experience-book",
+      "destination": "/mehmaaan/products/experience-book.html"
+    },
+    {
+      "source": "/mehmaaan/products/crm",
+      "destination": "/mehmaaan/products/crm.html"
+    },
+    {
+      "source": "/mehmaaan/how-it-works",
+      "destination": "/mehmaaan/how-it-works.html"
+    },
+    {
       "source": "/your-data",
       "destination": "/mehmaaan/your-data.html"
     },

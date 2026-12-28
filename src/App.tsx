@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes, useParams } from "react-router-dom";
+import { useEffect } from "react";
+import { Navigate, Route, Routes, useLocation, useNavigationType, useParams } from "react-router-dom";
 import { useStore } from "./store";
 import { HostShell } from "./pages/HostShell";
 import { LoginPage } from "./pages/LoginPage";
@@ -13,6 +14,8 @@ import { LandingPage } from "./pages/LandingPage";
 import { DemoPage } from "./pages/DemoPage";
 import { DataPolicyPage } from "./pages/DataPolicyPage";
 import { FaqPage } from "./pages/FaqPage";
+import { ProductPage } from "./pages/ProductPage";
+import { VideosPage } from "./pages/VideosPage";
 
 function PropertyRoute() {
   const { id } = useParams();
@@ -30,12 +33,24 @@ function Private({ children }: { children: React.ReactNode }) {
   return children;
 }
 
+/** Opens a followed link at the top of the new page; back and forward keep their place */
+function useScrollTop() {
+  const { pathname } = useLocation();
+  const type = useNavigationType();
+  useEffect(() => {
+    if (type !== "POP") window.scrollTo(0, 0);
+  }, [pathname, type]);
+}
+
 export function App() {
+  useScrollTop();
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
       <Route path="/demo" element={<DemoPage />} />
       <Route path="/early-access" element={<DemoPage />} />
+      <Route path="/products/:slug" element={<ProductPage />} />
+      <Route path="/how-it-works" element={<VideosPage />} />
       <Route path="/your-data" element={<DataPolicyPage />} />
       <Route path="/faq" element={<FaqPage />} />
       <Route path="/privacy" element={<Navigate to="/your-data" replace />} />

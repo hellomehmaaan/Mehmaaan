@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { useStore } from "../store";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { EarlyAccessModal } from "./EarlyAccessModal";
 import "../landing.css";
 import "../landing-v2.css";
@@ -8,16 +7,9 @@ import "../landing-v3.css";
 import "../landing-v4.css";
 import { asset } from "../lib";
 import { SiteFooter } from "../SiteFooter";
+import { SiteHeader } from "../SiteHeader";
+import { VIDEOS_PATH } from "../products";
 
-
-export function Brand({ small = false }: { small?: boolean }) {
-  return (
-    <span className="mh-brand" style={small ? { fontSize: 11, letterSpacing: "-0.66px", color: "#6b7067" } : undefined}>
-      <span className="mh-mark" style={small ? { color: "#6b7067" } : undefined}>म</span>
-      {!small ? <span>mehmaaan</span> : null}
-    </span>
-  );
-}
 
 /* Bold arrow that drifts up-right to nudge the click */
 export function NudgeArrow() {
@@ -740,7 +732,6 @@ function CampaignDemo({ reduced }: { reduced: boolean }) {
 /* ---------------- Page ---------------- */
 
 export function LandingPage({ startOpen = false }: { startOpen?: boolean }) {
-  const { loggedIn } = useStore();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [write, setWrite] = useState(false);
@@ -752,10 +743,6 @@ export function LandingPage({ startOpen = false }: { startOpen?: boolean }) {
     if (params.get("register") === "1") setOpen(true);
   }, [params]);
 
-  function go(id: string) {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
   function closeModal() {
     setOpen(false);
     if (startOpen || params.get("register") === "1") navigate("/", { replace: true });
@@ -763,20 +750,7 @@ export function LandingPage({ startOpen = false }: { startOpen?: boolean }) {
 
   return (
     <div className="mh m3 m4">
-      <header className="mh-header">
-        <nav className="mh-nav">
-          <Link to="/" aria-label="mehmaaan home"><Brand /></Link>
-          <div className="mh-links">
-            {loggedIn ? <Link to="/app/bookings">For hosts</Link> : null}
-          </div>
-          <Link className="mh-btn mh-btn-head" to="/demo">
-            Book a demo
-            <svg className="mh-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </Link>
-        </nav>
-      </header>
+      <SiteHeader />
 
       {/* Hero */}
       <section className="mv-hero m3-hero">
@@ -789,7 +763,7 @@ export function LandingPage({ startOpen = false }: { startOpen?: boolean }) {
           </h1>
           <div className="mh-actions m3-fade" style={{ animationDelay: "0.42s" }}>
             <button className="mh-btn mv-cta-btn" type="button" onClick={() => navigate("/demo")}>Book a demo <NudgeArrow /></button>
-            <button className="mh-btn ghost" type="button" onClick={() => go("checkin")}>See how it works</button>
+            <button className="mh-btn ghost" type="button" onClick={() => navigate(VIDEOS_PATH)}>See how it works</button>
           </div>
         </div>
         <HeroPhone reduced={reduced} />

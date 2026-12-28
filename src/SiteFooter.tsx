@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { GUIDE_GROUPS } from "./guides";
 import { openCookieSettings } from "./consent";
+import { PRODUCTS, VIDEOS_PATH, productPath } from "./products";
 
 const SITE = "https://mehmaaan.in";
 
@@ -17,7 +18,10 @@ export function SiteFooter() {
           <p className="blurb">Mehmaaan (मेहमान, also spelt Mehmaan or Mehman) means guest. Mehmaan Nawazi, reimagined: thoughtful technology for a more personal guest experience, from check-in to the next stay.</p>
         </div>
         <div>
-          <h3>For hosts</h3>
+          <h3>Products</h3>
+          {PRODUCTS.map((p) => <Link key={p.slug} to={productPath(p)}>{p.name}</Link>)}
+          <Link to={VIDEOS_PATH}>How it works</Link>
+          <h3 className="mh-footer-next">For hosts</h3>
           <a href={`${SITE}/about`}>About Mehmaaan</a>
           <Link to="/faq">FAQ</Link>
           <Link to="/your-data">Your data</Link>
