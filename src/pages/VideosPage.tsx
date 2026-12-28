@@ -9,7 +9,7 @@ import "../products.css";
 
 export function VideosPage() {
   useEffect(() => {
-    document.title = "How Mehmaaan works: product videos | Mehmaaan";
+    document.title = "How Mehmaaan Works: Watch the Product Videos";
   }, []);
   return (
     <div className="mh">

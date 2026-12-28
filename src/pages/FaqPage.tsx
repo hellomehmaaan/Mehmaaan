@@ -11,7 +11,7 @@ export function FaqPage() {
   const [write, setWrite] = useState(false);
   return (
     <div className="mh">
-      <div className="mh-bar">Mehmaaan Nawazi, reimagined</div>
+      <div className="mh-bar">Reimagine Mehmaaan Nawaazi</div>
       <SiteHeader />
 
       <main className="mh-faq mv-faq-page" aria-labelledby="faq-title">

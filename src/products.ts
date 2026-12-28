@@ -34,8 +34,8 @@ export const PRODUCTS: Product[] = [
     ],
     video: { youtubeId: "", thumb: "/videos/welcome.jpg" },
     seo: {
-      title: "Mehmaaan Welcome: web check-in for hotels and homestays | Mehmaaan",
-      description: "Mehmaaan Welcome is web check-in for homestays, villas and hotels in India: guests share details, ID and signature on their phone before arrival. Book a demo.",
+      title: "Mehmaaan Welcome: Web Check-in for Hotels and Homestays",
+      description: "Check-in, finished before they arrive. Guests share details, ID and signature on their phone, so all that’s left at the door is your welcome.",
     },
   },
   {
@@ -53,8 +53,8 @@ export const PRODUCTS: Product[] = [
     ],
     video: { youtubeId: "", thumb: "/videos/experience-book.jpg" },
     seo: {
-      title: "Mehmaaan Experience Book: guest portal for hotels and homestays | Mehmaaan",
-      description: "Mehmaaan Experience Book is a branded guest portal for homestays, villas and hotels: Wi-Fi, menus, house rules and extras guests can request. Book a demo.",
+      title: "Mehmaaan Experience Book: Guest Portal for Hotels and Homestays",
+      description: "Your whole stay, in their pocket. One branded guest portal for Wi-Fi, menus and house rules, with upgrades, meals and local experiences a tap away.",
     },
   },
   {
@@ -72,8 +72,8 @@ export const PRODUCTS: Product[] = [
     ],
     video: { youtubeId: "", thumb: "/videos/crm.jpg" },
     seo: {
-      title: "Mehmaaan CRM: guest CRM for hotels and homestays | Mehmaaan",
-      description: "Mehmaaan CRM helps homestays, villas and hotels bring guests back: guest profiles from every check-in and WhatsApp campaigns for direct bookings. Book a demo.",
+      title: "Mehmaaan CRM: Guest CRM for Hotels and Homestays",
+      description: "Turn one stay into the next one. Every check-in builds a guest profile, and one warm WhatsApp message brings guests back, booked direct with you.",
     },
   },
 ];

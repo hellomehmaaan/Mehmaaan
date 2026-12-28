@@ -173,9 +173,9 @@ const pages = [
   {
     route: "/how-it-works",
     file: "how-it-works.html",
-    title: "How Mehmaaan works: product videos | Mehmaaan",
+    title: "How Mehmaaan Works: Watch the Product Videos",
     description:
-      "See how Mehmaaan works for homestays, villas and hotels: Mehmaaan Welcome (web check-in), Mehmaaan Experience Book (guest portal) and Mehmaaan CRM.",
+      "See how Mehmaaan makes every stay feel personal: web check-in before they arrive, a guest portal while they stay, and a CRM that brings them back.",
     jsonld: [
       {
         "@context": "https://schema.org",

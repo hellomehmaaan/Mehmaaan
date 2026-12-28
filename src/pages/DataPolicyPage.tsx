@@ -32,7 +32,7 @@ const promises = [
 export function DataPolicyPage() {
   return (
     <div className="mh">
-      <div className="mh-bar">Mehmaaan Nawazi, reimagined</div>
+      <div className="mh-bar">Reimagine Mehmaaan Nawaazi</div>
       <SiteHeader />
 
       <main className="mh-data">
