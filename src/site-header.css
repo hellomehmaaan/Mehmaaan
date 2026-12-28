@@ -43,6 +43,11 @@
   .sh-menu .sh-item b { font-size: 23px; white-space: nowrap; }
   .sh .sh-menu-link { display: flex; align-items: center; min-height: 60px; border-top: 1px solid #eee9df; font-size: 16px; font-weight: 500; color: #233f35; }
 }
-@media (max-width: 400px) { .sh .mh-btn-head { padding: 0 14px; } }
+.sh .mh-btn-head { white-space: nowrap; }
+@media (max-width: 380px) {
+  .sh .mh-btn-head { padding: 0 13px; }
+  .sh .mh-btn-head .mh-arrow { display: none; }
+  .sh-menu .sh-item b { font-size: 21px; }
+}
 @media (prefers-reduced-motion: reduce) { .sh * { transition: none !important; } }
 .mh-footer h3.mh-footer-next { margin-top: 26px; }
