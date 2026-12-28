@@ -269,7 +269,7 @@ function shell({ headHtml, body }) {
     <header class="top">
       <nav>
         <a class="brand" href="/" aria-label="Mehmaaan home"><span class="mark">म</span><span>mehmaaan</span></a>
-        <span class="links"><span class="drop" tabindex="0">Products<span class="drop-panel">${PRODUCTS.map((p) => `<a href="/products/${p.slug}"><small>${esc(p.kind)}</small>${esc(p.name)}</a>`).join("")}</span></span><a href="/how-it-works">How it works</a><a href="/blog">Guides</a><a class="btn" href="/demo">Book a demo ↗</a></span>
+        <span class="links"><span class="drop" tabindex="0">Products<span class="drop-panel">${PRODUCTS.map((p) => `<a href="/products/${p.slug}"><img src="/mehmaaan${p.menuImage}" alt="" width="640" height="640" loading="lazy" /><small>${esc(p.kind)}</small><b>Mehmaaan <em>${esc(p.name.replace("Mehmaaan ", ""))}</em></b></a>`).join("")}</span></span><a href="/how-it-works">How it works</a><a href="/blog">Guides</a><a class="btn" href="/demo">Book a demo ↗</a></span>
       </nav>
     </header>
     ${body}

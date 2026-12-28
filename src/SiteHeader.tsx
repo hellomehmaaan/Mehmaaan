@@ -1,6 +1,7 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { PRODUCTS, VIDEOS_PATH, productPath } from "./products";
+import { asset } from "./lib";
 import { useStore } from "./store";
 import "./site-header.css";
 
@@ -13,21 +14,13 @@ export function Brand() {
   );
 }
 
-const ICONS: Record<string, ReactNode> = {
-  welcome: <><circle cx="8" cy="15" r="4" /><path d="m11 12 9-9M17 6l2 2M15 8l2 2" /></>,
-  "experience-book": <><path d="M4 5c3-1 5.5-1 8 1 2.5-2 5-2 8-1v14c-3-1-5.5-1-8 1-2.5-2-5-2-8-1Z" /><path d="M12 6v14" /></>,
-  crm: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />,
-};
-
 function ProductLinks() {
   return PRODUCTS.map((p) => (
     <NavLink key={p.slug} to={productPath(p)} className="sh-item">
-      <span className="sh-ic">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[p.slug]}</svg>
-      </span>
-      <span>
+      <span className="sh-pic"><img src={asset(p.menuImage)} alt="" width={640} height={640} /></span>
+      <span className="sh-txt">
         <small>{p.kind}</small>
-        <b>{p.name}</b>
+        <b>Mehmaaan <em>{p.name.replace("Mehmaaan ", "")}</em></b>
       </span>
     </NavLink>
   ));
