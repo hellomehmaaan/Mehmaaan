@@ -11,8 +11,11 @@ export type Product = {
   formTitle: string;
   stats: { n: string; t: string; d: string }[];
   video: {
-    /** The part after "v=" in the YouTube link. Leave empty until the video is posted: the page then shows "Video coming soon". */
+    /** The part after "v=" in the YouTube link. While it is empty, the player uses `file` instead. */
     youtubeId: string;
+    /** 720p copy of the film in public/. */
+    file: string;
+    /** Still from the film, shown before it plays. */
     thumb: string;
   };
   seo: { title: string; description: string };
@@ -32,7 +35,7 @@ export const PRODUCTS: Product[] = [
       { n: "74%", t: "online check-in ratio", d: "Guests finish check-in on their phone before they reach you." },
       { n: "500+", t: "hours gained annually", d: "No photocopies, no chasing IDs, no retyping registers at midnight." },
     ],
-    video: { youtubeId: "", thumb: "/videos/welcome.jpg" },
+    video: { youtubeId: "", file: "/videos/welcome.mp4", thumb: "/videos/welcome.jpg" },
     seo: {
       title: "Mehmaaan Welcome: Web Check-in for Hotels and Homestays",
       description: "Check-in, finished before they arrive. Guests share details, ID and signature on their phone, so all that’s left at the door is your welcome.",
@@ -51,7 +54,7 @@ export const PRODUCTS: Product[] = [
       { n: "₹23.5K", t: "uplift per month", d: "Extras offered while guests are still deciding what to do." },
       { n: "+18%", t: "extra revenue", d: "From room upgrades, rentals and local partner tie-ups." },
     ],
-    video: { youtubeId: "", thumb: "/videos/experience-book.jpg" },
+    video: { youtubeId: "", file: "/videos/experience-book.mp4", thumb: "/videos/experience-book.jpg" },
     seo: {
       title: "Mehmaaan Experience Book: Guest Portal for Hotels and Homestays",
       description: "Your whole stay, in their pocket. One branded guest portal for Wi-Fi, menus and house rules, with upgrades, meals and local experiences a tap away.",
@@ -70,7 +73,7 @@ export const PRODUCTS: Product[] = [
       { n: "7%", t: "guest retention", d: "Past guests come back after one warm, well-timed message." },
       { n: "400%", t: "more Google ratings", d: "Happy guests get a review invite right after checkout." },
     ],
-    video: { youtubeId: "", thumb: "/videos/crm.jpg" },
+    video: { youtubeId: "", file: "/videos/crm.mp4", thumb: "/videos/crm.jpg" },
     seo: {
       title: "Mehmaaan CRM: Guest CRM for Hotels and Homestays",
       description: "Turn one stay into the next one. Every check-in builds a guest profile, and one warm WhatsApp message brings guests back, booked direct with you.",
