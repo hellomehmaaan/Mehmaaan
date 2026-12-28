@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { PRODUCTS, VIDEOS_PATH, productPath } from "./products";
-import { asset } from "./lib";
 import { useStore } from "./store";
 import "./site-header.css";
 
@@ -17,11 +16,8 @@ export function Brand() {
 function ProductLinks() {
   return PRODUCTS.map((p) => (
     <NavLink key={p.slug} to={productPath(p)} className="sh-item">
-      <span className="sh-pic"><img src={asset(p.menuImage)} alt="" width={640} height={640} /></span>
-      <span className="sh-txt">
-        <small>{p.kind}</small>
-        <b>Mehmaaan <em>{p.name.replace("Mehmaaan ", "")}</em></b>
-      </span>
+      <b>{p.name}</b>
+      <small>{p.kind}</small>
     </NavLink>
   ));
 }

@@ -10,8 +10,6 @@ export type Product = {
   sub: string;
   formTitle: string;
   stats: { n: string; t: string; d: string }[];
-  /** Picture in the Products menu */
-  menuImage: string;
   video: {
     /** The part after "v=" in the YouTube link. Leave empty until the video is posted: the page then shows "Video coming soon". */
     youtubeId: string;
@@ -34,7 +32,6 @@ export const PRODUCTS: Product[] = [
       { n: "74%", t: "online check-in ratio", d: "Guests finish check-in on their phone before they reach you." },
       { n: "500+", t: "hours gained annually", d: "No photocopies, no chasing IDs, no retyping registers at midnight." },
     ],
-    menuImage: "/videos/menu-welcome.jpg",
     video: { youtubeId: "", thumb: "/videos/welcome.jpg" },
     seo: {
       title: "Mehmaaan Welcome: web check-in for hotels and homestays | Mehmaaan",
@@ -54,7 +51,6 @@ export const PRODUCTS: Product[] = [
       { n: "₹23.5K", t: "uplift per month", d: "Extras offered while guests are still deciding what to do." },
       { n: "+18%", t: "extra revenue", d: "From room upgrades, rentals and local partner tie-ups." },
     ],
-    menuImage: "/videos/menu-experience-book.jpg",
     video: { youtubeId: "", thumb: "/videos/experience-book.jpg" },
     seo: {
       title: "Mehmaaan Experience Book: guest portal for hotels and homestays | Mehmaaan",
@@ -74,7 +70,6 @@ export const PRODUCTS: Product[] = [
       { n: "7%", t: "guest retention", d: "Past guests come back after one warm, well-timed message." },
       { n: "400%", t: "more Google ratings", d: "Happy guests get a review invite right after checkout." },
     ],
-    menuImage: "/videos/menu-crm.jpg",
     video: { youtubeId: "", thumb: "/videos/crm.jpg" },
     seo: {
       title: "Mehmaaan CRM: guest CRM for hotels and homestays | Mehmaaan",
