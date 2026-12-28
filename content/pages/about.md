@@ -1,25 +1,19 @@
 ---
-title: "About Mehmaaan: the meaning of Mehmaan and Mehmaan Nawazi"
-description: "Mehmaaan (also spelt Mehmaan or Mehman, मेहमान) means guest. What the name means, what Mehmaan Nawazi is, and why we built a guest experience platform for Indian homestays and hotels."
+title: "About Mehmaaan: Reimagine Mehmaaan Nawaazi"
+description: "Reimagine Mehmaaan Nawaazi. Why we built Mehmaaan: so Indian hosts spend less time on paperwork and more time on their guests, from check-in to the next stay."
 kicker: "About Mehmaaan"
-heading: "Mehmaaan means guest."
+heading: "Reimagine Mehmaaan Nawaazi."
 ---
 
-**Mehmaaan** (pronounced *meh-maan*, and often spelt **Mehmaan** or **Mehman**) is a guest experience platform for homestays, villas, guest houses and small hotels in India. You are on its official website, **mehmaaan.in**.
+India is famous for the way it welcomes a guest: tea before the bags are down, a meal cooked the way you like it, a host who remembers you next time. **Mehmaaan** is built to give hosts more time for exactly that. It is a guest experience platform for homestays, villas, guest houses and small hotels in India, and this is its official website, **mehmaaan.in**.
 
-## What does mehmaan mean?
+## Why we built it
 
-*Mehmaan* (Hindi: मेहमान, Urdu: مہمان) means **guest**: someone who visits your home and is looked after while they are there. The word came into Hindi and Urdu from Persian and is used across India, Pakistan and much of South Asia. You will hear it at every wedding, festival and family visit: "mehmaan aa rahe hain", the guests are coming.
+Much of a host's time still goes to paperwork: photocopying IDs at midnight, filling a guest register by hand, answering the same Wi-Fi question twenty times. We wanted technology that hands that time back, so hosts can spend it on their guests. That is what we mean by **Reimagine Mehmaaan Nawaazi**: the same warmth, with the busywork taken away.
 
-## What is Mehmaan Nawazi?
+## Why three a's
 
-*Mehmaan Nawazi* (मेहमान नवाज़ी) means **hospitality**: the warmth, care and generosity with which a host treats a guest. It sits close to the Sanskrit idea *Atithi Devo Bhava*, "the guest is like God". Mehmaan Nawazi is in the small things: tea before the bags are down, a meal cooked the way the guest likes it, a host who remembers you next time.
-
-Our tagline, "Mehmaan Nawazi, reimagined", is the whole idea of the company.
-
-## Why the name, and why three a's?
-
-Indian hosts are known for their warmth, but much of their time goes to paperwork: photocopying IDs at midnight, filling a guest register by hand, answering the same Wi-Fi question twenty times. We wanted technology that hands that time back, so hosts can spend it on their guests. The extra "a" stretches the word the way you say it when you welcome someone in: *mehmaaan*. It also gives us a name that is ours, mehmaaan.in, among the many films, restaurants and banquet halls called Mehmaan.
+The extra "a" stretches the word the way you say it when you welcome someone in: *mehmaaan*. It is also a name that is entirely ours.
 
 ## What Mehmaaan does
 
@@ -30,12 +24,12 @@ Indian hosts are known for their warmth, but much of their time goes to paperwor
 
 Read the [frequently asked questions](/faq), browse our free [guides for hosts](/blog), or [book a demo](/demo).
 
-## हिंदी में: मेहमान का मतलब
+## हिंदी में
 
-**मेहमान** का मतलब है **अतिथि** या **guest**: वह व्यक्ति जो आपके घर आता है और जिसकी आप देखभाल करते हैं। **मेहमान नवाज़ी** का मतलब है **अतिथि सत्कार**, यानी मेहमान का दिल से स्वागत। **Mehmaaan** (mehmaaan.in) भारत के होमस्टे, विला और छोटे होटलों के लिए एक guest experience platform है: मेहमान आने से पहले ऑनलाइन चेक-इन करते हैं, अपने फ़ोन पर ठहरने की हर जानकारी पाते हैं, और होस्ट उन्हें अगली बार फिर बुला सकते हैं। Mehmaan Nawazi के बारे में और पढ़ें: [Mehmaan Nawazi meaning](/blog/mehmaan-nawazi-meaning)।
+**Mehmaaan** (mehmaaan.in) भारत के होमस्टे, विला और छोटे होटलों के लिए एक guest experience platform है: मेहमान आने से पहले ऑनलाइन चेक-इन करते हैं, अपने फ़ोन पर ठहरने की हर जानकारी पाते हैं, और होस्ट उन्हें अगली बार फिर बुला सकते हैं। काग़ज़ी काम कम, मेहमान नवाज़ी ज़्यादा।
 
-## One name, many spellings
+## Found us as Mehmaan or Mehman?
 
-People search for us as Mehmaaan, Mehmaan, Mehman, Mehmaan app, Mehmaan check-in or Mehmaan web check-in. They are all us when it is about guests, homestays and hotels: **Mehmaaan, at mehmaaan.in**.
+You are in the right place. Whichever way you spell it, the guest experience platform for homestays and hotels is **Mehmaaan, at mehmaaan.in**.
 
 Contact: [hello.mehmaaan@gmail.com](mailto:hello.mehmaaan@gmail.com)

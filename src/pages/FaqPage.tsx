@@ -10,7 +10,7 @@ export function FaqPage() {
   const [write, setWrite] = useState(false);
   return (
     <div className="mh">
-      <div className="mh-bar">Mehmaaan Nawazi, reimagined</div>
+      <div className="mh-bar">Reimagine Mehmaaan Nawaazi</div>
       <header className="mh-header">
         <nav className="mh-nav">
           <Link to="/" className="mh-brand"><span className="mh-mark">म</span><span>mehmaaan</span></Link>

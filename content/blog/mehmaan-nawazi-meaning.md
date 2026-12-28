@@ -9,7 +9,7 @@ keywords: mehmaan nawazi meaning, mehman nawazi, mehmaan meaning, mehman meaning
 
 ## What does mehmaan mean?
 
-**Mehmaan** (also spelt mehman or mehmaaan; Hindi: मेहमान, Urdu: مہمان) means **guest**. It came into Hindi and Urdu from Persian and is used across India and Pakistan. Related words:
+**Mehmaan** (also spelt mehman; Hindi: मेहमान, Urdu: مہمان) means **guest**. It came into Hindi and Urdu from Persian and is used across India and Pakistan. Related words:
 
 | Word | Script | Meaning |
 |---|---|---|
