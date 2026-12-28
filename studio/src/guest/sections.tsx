@@ -635,8 +635,8 @@ function Feedback({ block }: P) {
     setDone(true)
   }
   if (done) return <Section block={block}><div className="g-card p-6 text-center"><CheckDraw size={52} className="mx-auto g-brand" /><h3 className="g-h text-[19px] mt-3">Thank you, {portal.booking.guest}</h3>
-    <p className="text-[13px] g-mute mt-1">{r >= 4 ? `We’re so glad you enjoyed ${portal.name}. A public review helps other travellers find us.` : 'The manager reads every note and will reach out to you on WhatsApp to make it right.'}</p>
-    {r >= 4 && <a href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(portal.name + ', ' + portal.location)} target="_blank" rel="noopener noreferrer" onClick={e => { if (mode !== 'guest') e.preventDefault() }} className="g-btn sm mt-4 inline-flex"><Star size={14} />Review us on Google</a>}</div></Section>
+    <p className="text-[13px] g-mute mt-1">{r >= 4 ? `We’re so glad you enjoyed ${portal.name}. A public review helps other travellers find us.` : 'The manager reads every note and will reach out to you on WhatsApp to make it right. You are also welcome to share a public review.'}</p>
+    <a href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(portal.name + ', ' + portal.location)} target="_blank" rel="noopener noreferrer" onClick={e => { if (mode !== 'guest') e.preventDefault() }} className="g-btn sm mt-4 inline-flex"><Star size={14} />Review us on Google</a></div></Section>
   const L = block.layout
   return (
     <Section block={block}>
