@@ -49,4 +49,3 @@
   .sh .mh-btn-head .mh-arrow { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .sh * { transition: none !important; } }
-.mh-footer h3.mh-footer-next { margin-top: 26px; }

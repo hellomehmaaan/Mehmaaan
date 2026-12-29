@@ -6,6 +6,12 @@
 .vd-badge { position: absolute; left: 6%; bottom: 9%; display: inline-flex; align-items: center; gap: 10px; padding: 6px 18px 6px 6px; border-radius: 99px; background: #fff; color: #233f35; font: 600 14px/1 "DM Sans", sans-serif; }
 .vd-badge i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #233f35; color: #fff; transition: transform .2s ease; }
 .vd-badge i svg { margin-left: 2px; }
+/* A soft ring that breathes out from the play button */
+.vd-badge i { position: relative; }
+.vd-badge i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #b86f52; animation: vd-ring 2.4s ease-out infinite; }
+.vd-badge i svg { position: relative; }
+@keyframes vd-ring { 0% { transform: scale(.9); opacity: 0; } 25% { opacity: .45; } 75%, 100% { transform: scale(1.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .vd-badge i::before { display: none; } }
 @media (max-width: 600px) {
   .vd-badge { bottom: 7%; gap: 7px; padding: 3px 12px 3px 3px; font-size: 12px; }
   .vd-badge i { width: 26px; height: 26px; }
