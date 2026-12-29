@@ -1,11 +1,11 @@
 /* Product pages (.pp-*), videos page (.vp-*) and video thumbnails (.vd-*) */
 .mh .vd-card { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #e9e1d5; box-shadow: 0 30px 60px -40px rgba(35, 63, 53, .5); }
 .mh button.vd-card { cursor: pointer; }
-.vd-card img, .vd-card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.vd-card img, .vd-card iframe, .vd-card video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.vd-card video { background: #0d1a16; object-fit: contain; }
 .vd-badge { position: absolute; left: 6%; bottom: 9%; display: inline-flex; align-items: center; gap: 10px; padding: 6px 18px 6px 6px; border-radius: 99px; background: #fff; color: #233f35; font: 600 14px/1 "DM Sans", sans-serif; }
 .vd-badge i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #233f35; color: #fff; transition: transform .2s ease; }
 .vd-badge i svg { margin-left: 2px; }
-.vd-card.soon .vd-badge i { background: #e6ebe1; color: #233f35; }
 /* A soft ring that breathes out from the play button */
 .vd-badge i { position: relative; }
 .vd-badge i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #b86f52; animation: vd-ring 2.4s ease-out infinite; }
