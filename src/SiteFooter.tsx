@@ -3,6 +3,7 @@ import { GUIDE_GROUPS } from "./guides";
 import { openCookieSettings } from "./consent";
 import "./site-footer.css";
 import { PRODUCTS, VIDEOS_PATH, productPath } from "./products";
+import { TOURS_PATH } from "./tour/paths";
 
 const SITE = "https://mehmaaan.in";
 
@@ -19,6 +20,7 @@ export function SiteFooter() {
           <h3>Products</h3>
           {PRODUCTS.map((p) => <Link key={p.slug} to={productPath(p)}>{p.name}</Link>)}
           <Link to={VIDEOS_PATH}>How it works</Link>
+          <Link to={TOURS_PATH}>Try it yourself</Link>
         </nav>
         <nav className="sf-guides" aria-label="Guides">
           <h3>Guides</h3>

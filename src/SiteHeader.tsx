@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { PRODUCTS, VIDEOS_PATH, productPath } from "./products";
+import { TOURS_PATH } from "./tour/paths";
 import { useStore } from "./store";
 import "./site-header.css";
 
@@ -105,6 +106,7 @@ export function SiteHeader({ cta = true }: { cta?: boolean }) {
             </div>
           </div>
           <NavLink to={VIDEOS_PATH} className="sh-link">How it works</NavLink>
+          <NavLink to={TOURS_PATH} className="sh-link">Try it</NavLink>
         </div>
 
         <div className="sh-end">
@@ -129,6 +131,7 @@ export function SiteHeader({ cta = true }: { cta?: boolean }) {
         <p>Products</p>
         <ProductLinks />
         <NavLink to={VIDEOS_PATH} className="sh-menu-link">How it works</NavLink>
+        <NavLink to={TOURS_PATH} className="sh-menu-link">Try it yourself</NavLink>
         {loggedIn ? <Link to="/app/bookings" className="sh-menu-link">For hosts</Link> : null}
       </div>
     </header>

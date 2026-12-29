@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "rm -rf dist dist-ssr && tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/build-seo.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "tour:snapshot": "node tour/snapshot.mjs",
+    "tour:test": "node tour/test.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",

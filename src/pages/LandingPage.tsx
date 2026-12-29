@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { EarlyAccessModal } from "./EarlyAccessModal";
 import "../landing.css";
 import "../landing-v2.css";
@@ -9,6 +9,7 @@ import { asset } from "../lib";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { VIDEOS_PATH } from "../products";
+import { TOURS_PATH } from "../tour/paths";
 
 
 /* Bold arrow that drifts up-right to nudge the click */
@@ -765,6 +766,7 @@ export function LandingPage({ startOpen = false }: { startOpen?: boolean }) {
             <button className="mh-btn mv-cta-btn" type="button" onClick={() => navigate("/demo")}>Book a demo <NudgeArrow /></button>
             <button className="mh-btn ghost" type="button" onClick={() => navigate(VIDEOS_PATH)}>See how it works</button>
           </div>
+          <Link className="mv-try m3-fade" style={{ animationDelay: "0.5s" }} to={TOURS_PATH}>Or click through it yourself, no sign-up</Link>
         </div>
         <HeroPhone reduced={reduced} />
       </section>

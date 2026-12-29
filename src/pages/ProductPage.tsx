@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { PRODUCTS, VIDEOS_PATH } from "../products";
+import { tourPath } from "../tour/paths";
 import { SiteHeader } from "../SiteHeader";
 import { VideoCard } from "../VideoCard";
 import { SiteFooter } from "../SiteFooter";
@@ -50,6 +51,11 @@ export function ProductPage() {
             <Link className="pp-all" to={VIDEOS_PATH}>See all videos</Link>
           </div>
           <VideoCard product={product} />
+          <Link className="pp-try" to={tourPath(product.slug)}>
+            <b>Now try it yourself</b>
+            <span>Play the host and the guest on sample data. No sign-up.</span>
+            <i className="mh-btn">Start the tour</i>
+          </Link>
         </section>
       </main>
       <SiteFooter />

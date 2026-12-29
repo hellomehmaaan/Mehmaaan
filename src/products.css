@@ -42,6 +42,16 @@ button.vd-card:hover .vd-badge i { transform: scale(1.1); }
   .pp-stats .dm-impact-grid { column-gap: 40px; }
 }
 
+.mh a.pp-try { display: grid; justify-items: start; gap: 6px 24px; margin-top: 24px; padding: 26px; border-radius: 12px; background: #f8f5ef; color: #233f35; }
+.pp-try b { font: 400 30px/1.1 "Instrument Serif", serif; }
+.pp-try span { font-size: 16px; line-height: 1.5; color: #4d5a53; }
+.pp-try i { margin-top: 12px; font-style: normal; }
+.pp-try:hover i { background: #1a3129; }
+@media (min-width: 700px) {
+  .mh a.pp-try { grid-template-columns: 1fr auto; align-items: center; padding: 28px 32px; }
+  .pp-try i { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+}
+
 /* Videos page */
 .vp-main { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 56px 0 96px; }
 .vp-main h1, .vp-main h2 { font-family: "Instrument Serif", serif; font-weight: 400; color: #233f35; letter-spacing: -.01em; }

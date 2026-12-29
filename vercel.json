@@ -28,6 +28,15 @@
       ]
     },
     {
+      "source": "/mehmaaan/tour-app/(.*).html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/(.*)\\.md",
       "headers": [
         {
@@ -106,6 +115,38 @@
     {
       "source": "/mehmaaan/how-it-works",
       "destination": "/mehmaaan/how-it-works.html"
+    },
+    {
+      "source": "/tour",
+      "destination": "/mehmaaan/tour.html"
+    },
+    {
+      "source": "/tour/welcome",
+      "destination": "/mehmaaan/tour/welcome.html"
+    },
+    {
+      "source": "/tour/experience-book",
+      "destination": "/mehmaaan/tour/experience-book.html"
+    },
+    {
+      "source": "/tour/crm",
+      "destination": "/mehmaaan/tour/crm.html"
+    },
+    {
+      "source": "/mehmaaan/tour",
+      "destination": "/mehmaaan/tour.html"
+    },
+    {
+      "source": "/mehmaaan/tour/welcome",
+      "destination": "/mehmaaan/tour/welcome.html"
+    },
+    {
+      "source": "/mehmaaan/tour/experience-book",
+      "destination": "/mehmaaan/tour/experience-book.html"
+    },
+    {
+      "source": "/mehmaaan/tour/crm",
+      "destination": "/mehmaaan/tour/crm.html"
     },
     {
       "source": "/your-data",

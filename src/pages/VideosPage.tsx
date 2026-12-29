@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 import { PRODUCTS } from "../products";
+import { Link } from "react-router-dom";
+import { tourPath } from "../tour/paths";
 import { SiteHeader } from "../SiteHeader";
 import { VideoCard } from "../VideoCard";
 import { SiteFooter } from "../SiteFooter";
@@ -23,6 +25,7 @@ export function VideosPage() {
               <div>
                 <p className="vp-kind">{p.name}</p>
                 <h2 id={`${p.slug}-title`}>{p.head} <em>{p.headEm}</em></h2>
+                <Link className="pp-all" to={tourPath(p.slug)}>Try it yourself</Link>
               </div>
             </section>
           ))}
