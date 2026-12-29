@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { EarlyAccessModal } from "./EarlyAccessModal";
-import { Brand } from "./LandingPage";
+import { SiteHeader } from "../SiteHeader";
 import "../landing.css";
 import "../landing-v2.css";
 import "../landing-v3.css";
@@ -22,11 +22,7 @@ export function DemoPage() {
   }, []);
   return (
     <div className="mh m3 m4 dm">
-      <header className="mh-header">
-        <nav className="mh-nav">
-          <Link to="/" aria-label="mehmaaan home"><Brand /></Link>
-        </nav>
-      </header>
+      <SiteHeader cta={false} />
 
       <main>
         <section className="dm-hero" id="book">

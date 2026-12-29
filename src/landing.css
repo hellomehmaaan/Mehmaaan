@@ -941,35 +941,6 @@
   gap: 35px;
 }
 
-/* Guides: every guide, grouped by topic, in three short columns */
-.mh-footer-guides h3 a {
-  margin: 0;
-  color: inherit;
-  font-size: inherit;
-  font-weight: inherit;
-  text-decoration: none;
-}
-
-.mh-guide-groups {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.mh-footer .mh-guide-groups h4 {
-  margin: 0 0 10px;
-  color: #85887f;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.mh-footer .mh-guide-groups a {
-  margin-bottom: 10px;
-  line-height: 1.35;
-}
-
 .mh-footer a:hover,
 .mh-footer button:hover {
   color: #233f35;
@@ -992,10 +963,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
-  .mh-footer-guides {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
 }
 
 /* Small screens: brand on top, the three link lists side by side */
@@ -1013,10 +980,6 @@
     grid-column: 1 / -1;
   }
 
-  .mh-guide-groups {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 18px 16px;
-  }
 }
 
 .mh-footer .brand {

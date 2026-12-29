@@ -5,18 +5,14 @@ import "../landing-v2.css";
 import { FAQ } from "../faq";
 import { EarlyAccessModal } from "./EarlyAccessModal";
 import { SiteFooter } from "../SiteFooter";
+import { SiteHeader } from "../SiteHeader";
 
 export function FaqPage() {
   const [write, setWrite] = useState(false);
   return (
     <div className="mh">
-      <div className="mh-bar">Mehmaaan Nawazi, reimagined</div>
-      <header className="mh-header">
-        <nav className="mh-nav">
-          <Link to="/" className="mh-brand"><span className="mh-mark">म</span><span>mehmaaan</span></Link>
-          <Link className="mh-btn mh-btn-head" to="/demo">Book a demo ↗</Link>
-        </nav>
-      </header>
+      <div className="mh-bar">Reimagine Mehmaaan Nawaazi</div>
+      <SiteHeader />
 
       <main className="mh-faq mv-faq-page" aria-labelledby="faq-title">
         <p className="mh-kicker">Questions hosts ask</p>

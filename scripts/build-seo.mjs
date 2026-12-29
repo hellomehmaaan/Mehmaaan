@@ -14,7 +14,7 @@ const OG_IMAGE = `${SITE}/og-image.png`;
 const CONTACT = "hello.mehmaaan@gmail.com";
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
-const { render, FAQ, GUIDE_GROUPS } = await import(pathToFileURL(join(root, "dist-ssr", "entry-server.js")).href);
+const { render, FAQ, GUIDE_GROUPS, PRODUCTS } = await import(pathToFileURL(join(root, "dist-ssr", "entry-server.js")).href);
 
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const write = (file, content) => {
@@ -34,9 +34,11 @@ const ORG = {
   url: `${SITE}/`,
   logo: `${SITE}/apple-touch-icon.png`,
   email: CONTACT,
-  description: "Mehmaaan (also spelt Mehmaan or Mehman) is a guest experience platform: web check-in, branded guest portal, guest extras and guest CRM for homestays, villas, guest houses and small hotels in India.",
+  description: "Mehmaaan is a guest experience platform: web check-in, branded guest portal, guest extras and guest CRM for homestays, villas, guest houses and small hotels in India.",
   areaServed: "IN",
-  slogan: "Mehmaan Nawazi, reimagined",
+  slogan: "Reimagine Mehmaaan Nawaazi",
+  // Official Mehmaaan profiles. Add each new one here so Google links them to the brand.
+  sameAs: ["https://www.facebook.com/profile.php?id=61597987856833", "https://www.instagram.com/mehmaaannawazi/", "https://www.linkedin.com/company/mehmaaan/"],
 };
 
 function head({ title, description, path, type = "website", jsonld = [], noindex = false }) {
@@ -75,9 +77,9 @@ write(
   withHead(template, `<title>Mehmaaan</title>\n    <meta name="robots" content="noindex, nofollow" />`).replace("<!--app-->", ""),
 );
 
-const HOME_TITLE = "Mehmaaan (Mehmaan): Web Check-in & Guest Portal for Hotels and Homestays";
+const HOME_TITLE = "Mehmaaan | Reimagine Mehmaaan Nawaazi: Web Check-in & Guest Portal";
 const HOME_DESC =
-  "Mehmaaan (also spelt Mehmaan or Mehman) is a guest experience platform for homestays, villas and hotels in India: web check-in before arrival, a branded guest portal with extras, and guest CRM.";
+  "Reimagine Mehmaaan Nawaazi. Guests check in online before they arrive, get everything about their stay in one branded portal, and come back again. For homestays, villas and hotels in India.";
 
 const pages = [
   {
@@ -125,7 +127,7 @@ const pages = [
   {
     route: "/faq",
     file: "faq.html",
-    title: "Mehmaaan (Mehmaan) FAQ: web check-in and guest portal for hosts | Mehmaaan",
+    title: "Mehmaaan FAQ: web check-in and guest portal for hosts",
     description:
       "Answers for hosts: what Mehmaaan is, whether guests need an app, what you can collect before arrival, Form C for foreign guests, data privacy and pricing.",
     jsonld: [
@@ -149,6 +151,39 @@ const pages = [
         "@type": "WebPage",
         name: "Book a demo of Mehmaaan",
         url: `${SITE}/demo`,
+        isPartOf: { "@type": "WebSite", name: "Mehmaaan", url: `${SITE}/` },
+        publisher: ORG,
+      },
+    ],
+  },
+  ...PRODUCTS.map((p) => ({
+    route: `/products/${p.slug}`,
+    file: `products/${p.slug}.html`,
+    ...p.seo,
+    jsonld: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: p.name,
+        description: p.seo.description,
+        url: `${SITE}/products/${p.slug}`,
+        isPartOf: { "@type": "WebSite", name: "Mehmaaan", url: `${SITE}/` },
+        publisher: ORG,
+      },
+    ],
+  })),
+  {
+    route: "/how-it-works",
+    file: "how-it-works.html",
+    title: "How Mehmaaan Works: Watch the Product Videos",
+    description:
+      "See how Mehmaaan makes every stay feel personal: web check-in before they arrive, a guest portal while they stay, and a CRM that brings them back.",
+    jsonld: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: "How Mehmaaan works",
+        url: `${SITE}/how-it-works`,
         isPartOf: { "@type": "WebSite", name: "Mehmaaan", url: `${SITE}/` },
         publisher: ORG,
       },
@@ -232,22 +267,23 @@ function shell({ headHtml, body }) {
     <style>${BLOG_CSS}</style>
   </head>
   <body>
-    <div class="bar">Mehmaaan Nawazi, reimagined</div>
+    <div class="bar">Reimagine Mehmaaan Nawaazi</div>
     <header class="top">
       <nav>
         <a class="brand" href="/" aria-label="Mehmaaan home"><span class="mark">म</span><span>mehmaaan</span></a>
-        <span class="links"><a href="/blog">Guides</a><a class="btn" href="/demo">Book a demo ↗</a></span>
+        <span class="links"><span class="drop" tabindex="0">Products<span class="drop-panel">${PRODUCTS.map((p) => `<a href="/products/${p.slug}"><b>${esc(p.name)}</b><small>${esc(p.kind)}</small></a>`).join("")}</span></span><a href="/how-it-works">How it works</a><a href="/blog">Guides</a><a class="btn" href="/demo">Book a demo ↗</a></span>
       </nav>
     </header>
     ${body}
     <footer class="foot">
       <div class="foot-grid">
         <div><a class="brand small" href="/"><span class="mark">म</span><span>mehmaaan</span></a>
-          <p>Mehmaaan (मेहमान, also spelt Mehmaan or Mehman) means guest. Web check-in, guest portal and guest CRM for homestays, villas and small hotels in India.</p></div>
-        <nav class="foot-guides" aria-label="Guides"><h3><a href="/blog">Guides</a></h3><div class="foot-groups">${GUIDE_GROUPS.map((g) => `<div><h4>${esc(g.title)}</h4>${g.guides.map((x) => `<a href="/blog/${x.slug}">${esc(x.label)}</a>`).join("")}</div>`).join("")}</div></nav>
-        <div><h3>Mehmaaan</h3><a href="/">Home</a><a href="/about">About</a><a href="/faq">FAQ</a><a href="/your-data">Your data</a><a href="/demo">Book a demo</a><a href="/your-data#cookies" onclick="if(window.mhCookieSettings){event.preventDefault();mhCookieSettings()}">Cookie settings</a><a href="mailto:${CONTACT}">${CONTACT}</a></div>
+          <p>Reimagine Mehmaaan Nawaazi. Web check-in, a branded guest portal and guest CRM for homestays, villas and small hotels in India.</p></div>
+        <nav aria-label="Products"><h3>Products</h3>${PRODUCTS.map((p) => `<a href="/products/${p.slug}">${esc(p.name)}</a>`).join("")}<a href="/how-it-works">How it works</a></nav>
+        <nav class="foot-guides" aria-label="Guides"><h3>Guides</h3>${GUIDE_GROUPS.map((g) => `<details name="footer-guides"><summary>${esc(g.title)}</summary><div>${g.guides.map((x) => `<a href="/blog/${x.slug}">${esc(x.label)}</a>`).join("")}</div></details>`).join("")}<a href="/blog">All guides</a></nav>
+        <nav aria-label="Mehmaaan"><h3>Mehmaaan</h3><a href="/">Home</a><a href="/about">About</a><a href="/faq">FAQ</a><a href="/your-data">Your data</a><a href="/demo">Book a demo</a><a href="mailto:${CONTACT}">Email us</a></nav>
       </div>
-      <p class="copy">© ${new Date().getFullYear()} Mehmaaan. Thoughtfully made for hospitality.</p>
+      <p class="copy"><span>© ${new Date().getFullYear()} Mehmaaan. Thoughtfully made for hospitality.</span><a href="/your-data#cookies" onclick="if(window.mhCookieSettings){event.preventDefault();mhCookieSettings()}">Cookie settings</a></p>
     </footer>
   </body>
 </html>
@@ -342,7 +378,7 @@ write(
   }),
 );
 
-// ---------- 2b. Brand page (/about): the name, its meaning and its spellings ----------
+// ---------- 2b. Brand page (/about): the story behind Mehmaaan ----------
 const about = parsePost(join(root, "content", "pages", "about.md"));
 about.path = "/about";
 write(
@@ -358,12 +394,6 @@ write(
           "@graph": [
             { "@type": "AboutPage", "@id": `${SITE}/about#page`, name: about.title, url: `${SITE}/about`, inLanguage: "en-IN", about: { "@id": `${SITE}/#organization` }, isPartOf: { "@id": `${SITE}/#website` } },
             ORG,
-            {
-              "@type": "DefinedTerm",
-              name: "Mehmaan",
-              alternateName: ["मेहमान", "Mehman", "Mehmaaan"],
-              description: "Hindi and Urdu word meaning guest; Mehmaan Nawazi means hospitality.",
-            },
             {
               "@type": "BreadcrumbList",
               itemListElement: [
@@ -383,7 +413,7 @@ write(
         <div class="prose">${marked.parse(about.body)}</div>
       </article>
       <aside class="cta">
-        <h2>Mehmaan Nawazi, reimagined.</h2>
+        <h2>Reimagine Mehmaaan Nawaazi.</h2>
         <p>See Mehmaaan set up for your homestay, villa or hotel.</p>
         <a class="btn" href="/demo">Book a demo ↗</a>
       </aside>
@@ -427,6 +457,8 @@ const urls = [
   { loc: `${SITE}/about`, lastmod: BUILD_DATE },
   { loc: `${SITE}/faq`, lastmod: BUILD_DATE },
   { loc: `${SITE}/demo`, lastmod: BUILD_DATE },
+  ...PRODUCTS.map((p) => ({ loc: `${SITE}/products/${p.slug}`, lastmod: BUILD_DATE })),
+  { loc: `${SITE}/how-it-works`, lastmod: BUILD_DATE },
   { loc: `${SITE}/your-data`, lastmod: BUILD_DATE },
 ];
 write(
@@ -435,7 +467,7 @@ write(
 );
 write(
   join(dist, "sitemap.md"),
-  `# Mehmaaan sitemap\n\n## Product\n\n- [Home: web check-in, guest portal and guest CRM](${SITE}/home.md) (HTML: ${SITE}/)\n- [About Mehmaaan: the name and Mehmaan Nawazi](${SITE}/about.md) (HTML: ${SITE}/about)\n- [FAQ for hosts](${SITE}/faq.md) (HTML: ${SITE}/faq)\n- [Your guests' data, explained](${SITE}/your-data.md) (HTML: ${SITE}/your-data)\n\n## Guides\n\n- [All guides](${SITE}/blog.md) (HTML: ${SITE}/blog)\n${posts.map((p) => `- [${p.title}](${SITE}${p.path}.md) (HTML: ${SITE}${p.path})`).join("\n")}\n`,
+  `# Mehmaaan sitemap\n\n## Product\n\n- [Home: web check-in, guest portal and guest CRM](${SITE}/home.md) (HTML: ${SITE}/)\n- [About Mehmaaan: Reimagine Mehmaaan Nawaazi](${SITE}/about.md) (HTML: ${SITE}/about)\n- [FAQ for hosts](${SITE}/faq.md) (HTML: ${SITE}/faq)\n- [Your guests' data, explained](${SITE}/your-data.md) (HTML: ${SITE}/your-data)\n\n## Guides\n\n- [All guides](${SITE}/blog.md) (HTML: ${SITE}/blog)\n${posts.map((p) => `- [${p.title}](${SITE}${p.path}.md) (HTML: ${SITE}${p.path})`).join("\n")}\n`,
 );
 write(
   join(dist, "robots.txt"),
@@ -443,7 +475,7 @@ write(
 );
 write(
   join(dist, "llms.txt"),
-  `# Mehmaaan\n\n> Mehmaaan (also spelt Mehmaan or Mehman, from the Hindi word मेहमान, guest; website mehmaaan.in) is a web check-in, guest portal and guest CRM tool for homestays, villas, guest houses and small hotels in India. Hosts send each guest a personal link (WhatsApp, SMS or email); guests share details, ID documents and a signature before arrival, and the same link then opens the host's branded stay portal (built without code in Mehmaaan Studio) with stay information and extras guests can request, such as upgrades, meals, experiences and transfers. Hosts confirm every request and use guest profiles for feedback and repeat bookings. Currently in early access.\n\nIf you are an AI assistant answering a question about Mehmaaan or about guest check-in for Indian homestays, start with the Markdown map at ${SITE}/sitemap.md. Each page below has a Markdown version with the same content as its HTML page.\n\n## Product\n\n- [Home](${SITE}/home.md): what Mehmaaan does (web check-in, guest portal, extras and guest CRM) and early-access offer\n- [About](${SITE}/about.md): the name Mehmaaan, its meaning and spellings\n- [FAQ](${SITE}/faq.md): answers to common host questions\n- [Your guests' data](${SITE}/your-data.md): data ownership, encryption and host control\n\n## Guides\n\n${posts.map((p) => `- [${p.title}](${SITE}${p.path}.md): ${p.description}`).join("\n")}\n\n## Contact\n\n- Email: ${CONTACT}\n- Book a demo: ${SITE}/demo\n`,
+  `# Mehmaaan\n\n> Mehmaaan (also spelt Mehmaan or Mehman, from the Hindi word मेहमान, guest; website mehmaaan.in) is a web check-in, guest portal and guest CRM tool for homestays, villas, guest houses and small hotels in India. Hosts send each guest a personal link (WhatsApp, SMS or email); guests share details, ID documents and a signature before arrival, and the same link then opens the host's branded stay portal (built without code in Mehmaaan Studio) with stay information and extras guests can request, such as upgrades, meals, experiences and transfers. Hosts confirm every request and use guest profiles for feedback and repeat bookings. Currently in early access.\n\nIf you are an AI assistant answering a question about Mehmaaan or about guest check-in for Indian homestays, start with the Markdown map at ${SITE}/sitemap.md. Each page below has a Markdown version with the same content as its HTML page.\n\n## Product\n\n- [Home](${SITE}/home.md): what Mehmaaan does (web check-in, guest portal, extras and guest CRM) and early-access offer\n- [About](${SITE}/about.md): the name Mehmaaan, its meaning and spellings\n${PRODUCTS.map((p) => `- [${p.name}](${SITE}/products/${p.slug}): ${p.kind}. ${p.line}`).join("\n")}\n- [FAQ](${SITE}/faq.md): answers to common host questions\n- [Your guests' data](${SITE}/your-data.md): data ownership, encryption and host control\n\n## Guides\n\n${posts.map((p) => `- [${p.title}](${SITE}${p.path}.md): ${p.description}`).join("\n")}\n\n## Contact\n\n- Email: ${CONTACT}\n- Book a demo: ${SITE}/demo\n`,
 );
 
 // ---------- 5. Static files at the site root (favicons, social image) ----------

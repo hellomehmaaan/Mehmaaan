@@ -1,0 +1,25 @@
+/* Public site footer (.sf-*): four short columns, guides folded by topic */
+.sf-grid { width: min(1180px, calc(100% - 48px)); margin: 0 auto; display: grid; grid-template-columns: 1.7fr 1fr 1.1fr .7fr; gap: 48px; }
+.sf-brand p { margin: 16px 0 0; max-width: 300px; font-size: 14px; line-height: 1.6; color: #62675e; }
+.sf.mh-footer h3 { margin: 0 0 14px; font-size: 14px; font-weight: 600; color: #233f35; }
+.sf.mh-footer .sf-grid a { margin: 0 0 12px; font-size: 14px; line-height: 1.4; color: #62675e; }
+.sf-guides details { margin: 0 0 12px; }
+.sf-guides summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 240px; font-size: 14px; line-height: 1.4; color: #62675e; cursor: pointer; list-style: none; }
+.sf-guides summary::-webkit-details-marker { display: none; }
+.sf-guides summary::after { content: ""; flex: none; width: 7px; height: 7px; margin: -4px 3px 0 0; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .2s ease; }
+.sf-guides details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.sf-guides details[open] summary { color: #233f35; font-weight: 500; }
+.sf-guides details > div { margin: 12px 0 16px; padding-left: 14px; border-left: 1px solid #cdc7ba; }
+.sf.mh-footer .sf-guides details > div a:last-child { margin-bottom: 0; }
+.sf.mh-footer .sf-grid a:hover, .sf-guides summary:hover { color: #a4583c; }
+.sf .mh-copy { font-size: 13px; color: #6b7067; }
+.sf.mh-footer .mh-copy button { margin: 0; font-size: 13px; }
+@media (max-width: 860px) {
+  .sf-grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .sf-brand, .sf-guides { grid-column: 1 / -1; }
+  .sf-guides { order: 1; }
+  .sf-guides summary { max-width: none; padding: 5px 0; }
+  .sf-guides details { margin-bottom: 6px; }
+  .sf.mh-footer .sf-guides > a { padding: 5px 0; }
+}
+.sf .mh-copy button { white-space: nowrap; }
