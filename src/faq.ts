@@ -2,11 +2,11 @@
 export const FAQ: { q: string; a: string }[] = [
   {
     q: "What is Mehmaaan?",
-    a: "Mehmaaan (also spelt Mehmaan or Mehman) is a guest experience platform with web check-in, a branded guest portal and guest CRM for homestays, villas, guest houses and small hotels in India. Guests share their details, ID documents and signatures online before they arrive, and every stay builds one guest profile you can use for follow-ups and return visits.",
+    a: "Mehmaaan is a guest experience platform with web check-in, a branded guest portal and guest CRM for homestays, villas, guest houses and small hotels in India. Guests share their details, ID documents and signatures online before they arrive, and every stay builds one guest profile you can use for follow-ups and return visits.",
   },
   {
     q: "Is Mehmaaan the same as Mehmaan or Mehman?",
-    a: "Yes, people spell it many ways. Mehmaaan (mehmaaan.in) takes its name from the Hindi and Urdu word mehmaan (मेहमान), which means guest, and from Mehmaan Nawazi, the art of hospitality. We spell it with three a's. If you searched for Mehmaan, Mehman or Mehmaan check-in for homestays and hotels, you are in the right place.",
+    a: "Yes. If you searched for Mehmaan or Mehman for homestays and hotels, you found us. Mehmaaan, with three a's, is our own name and lives at mehmaaan.in. It is inspired by the warmth of Indian hospitality, and our tagline says what we do: Reimagine Mehmaaan Nawaazi.",
   },
   {
     q: "Do guests need to download an app?",
