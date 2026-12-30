@@ -9,6 +9,7 @@ import { asset } from "../lib";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { VIDEOS_PATH } from "../products";
+import { useFloat } from "../useFloat";
 
 
 /* Bold arrow that drifts up-right to nudge the click */
@@ -106,15 +107,21 @@ const MOMENTS = [
   { key: "back", label: "Come back", note: "After checkout" },
 ] as const;
 
+/* Grey bars that stand in for text inside the product mockups, one bar per width.
+   tone "lt" is for dark backgrounds and photos, "dk" for a stronger line such as a name */
+function Ln({ w, tone = "" }: { w: string | string[]; tone?: "" | "lt" | "dk" }) {
+  return <>{(Array.isArray(w) ? w : [w]).map((x, i) => <i key={i} className={`ln ${tone}`} style={{ width: x }} aria-hidden="true" />)}</>;
+}
+
 function ScreenCheckin() {
   return (
     <div className="m3-scr m3-ci">
-      <div className="m3-ci-top"><Photo id="1566073771259-6a8506099945" w={120} className="m3-logo m4-logo-ph" /><div><b>Amaltas Grove</b><small>Web check-in · Step 3 of 3</small></div></div>
+      <div className="m3-ci-top"><Photo id="1566073771259-6a8506099945" w={120} className="m3-logo m4-logo-ph" /><div><b>Web check-in</b><Ln w="70px" /></div></div>
       <div className="m3-bar"><i /></div>
-      <label>Full name<span className="m3-field">Riya Sharma</span></label>
-      <label>Mobile number<span className="m3-field">+91 98•••• 4417 <em className="m3-ok"><Icon name="check" size={12} /> Verified</em></span></label>
-      <label>ID document<span className="m3-field m3-up"><Icon name="shield" size={14} /> Aadhaar, front and back <em className="m3-ok"><Icon name="check" size={12} /></em></span></label>
-      <label>Signature<span className="m3-field m3-sign"><svg viewBox="0 0 160 36" aria-hidden="true"><path className="m3-ink" d="M6 26c10-14 16-20 20-14s-6 16 2 12 12-18 18-14-2 14 6 12 10-10 16-10 6 10 14 8 12-8 22-10 18 4 36-2" /></svg></span></label>
+      <div className="m4-fl"><Ln w="52px" /><span className="m3-field"><Ln w="84px" tone="dk" /></span></div>
+      <div className="m4-fl"><Ln w="72px" /><span className="m3-field"><Ln w="104px" tone="dk" /><em className="m3-ok"><Icon name="check" size={13} /></em></span></div>
+      <div className="m4-fl"><Ln w="60px" /><span className="m3-field m3-up"><Icon name="shield" size={14} /><Ln w="92px" tone="dk" /><em className="m3-ok"><Icon name="check" size={13} /></em></span></div>
+      <div className="m4-fl"><Ln w="48px" /><span className="m3-field m3-sign"><svg viewBox="0 0 160 36" aria-hidden="true"><path className="m3-ink" d="M6 26c10-14 16-20 20-14s-6 16 2 12 12-18 18-14-2 14 6 12 10-10 16-10 6 10 14 8 12-8 22-10 18 4 36-2" /></svg></span></div>
       <span className="m3-pbtn">Finish check-in</span>
     </div>
   );
@@ -125,30 +132,30 @@ function ScreenPortal() {
     <div className="m3-scr m3-po">
       <div className="m3-po-hero">
         <Photo id="1566073771259-6a8506099945" w={600} className="m4-bgphoto" />
-        <small>Amaltas Grove · Coorg</small>
         <b>Welcome, Riya</b>
-        <span>Pool Villa 3 · 3 nights</span>
+        <Ln w="110px" tone="lt" />
       </div>
       <div className="m3-po-grid">
-        {[["wifi", "Wi-Fi"], ["food", "Dining"], ["fire", "Bonfire"], ["scooter", "Rentals"], ["pool", "Pool"], ["bell", "Need help"]].map(([i, l]) => (
-          <span key={l}><Icon name={i} size={17} />{l}</span>
-        ))}
+        {["wifi", "food", "fire", "scooter", "pool", "bell"].map((i) => <span key={i}><Icon name={i} size={19} /><Ln w="32px" /></span>)}
       </div>
-      <div className="m3-po-wifi"><Icon name="wifi" size={16} /><div><small>Wi-Fi password</small><b>coffee-hills-26</b></div><em>Copy</em></div>
-      <div className="m3-po-row"><Icon name="clock" size={15} />Check-out by 11 AM · late checkout on request</div>
+      <div className="m3-po-wifi"><Icon name="wifi" size={16} /><div><Ln w={["54px", "92px"]} tone="lt" /></div></div>
+      <div className="m3-po-row"><Icon name="clock" size={15} /><Ln w="150px" /></div>
     </div>
   );
 }
 
 function ScreenExtras() {
+  const cards: [string, string, string][] = [["1584132967334-10e028bd69f7", "86px", "64px"], ["1475483768296-6163e08872a1", "70px", "52px"], ["1449965408869-eaa3f722e40d", "78px", "60px"], ["1495474472287-4d71bcdd2085", "82px", "48px"]];
   return (
     <div className="m3-scr m3-ex">
-      <div className="m3-ex-head"><b>Make it special</b><small>Request in a tap, pay once confirmed</small></div>
-      <div className="m3-ex-card up"><Photo id="1584132967334-10e028bd69f7" w={160} className="ph" /><div><b>Pool Villa upgrade</b><small>Private plunge pool, coffee-estate view</small></div><em>+₹6,500<small>/night</small></em></div>
-      <div className="m3-ex-card hot"><Photo id="1475483768296-6163e08872a1" w={160} className="ph" /><div><b>Bonfire &amp; BBQ</b><small>Tonight from 7 PM</small></div><em className="m3-reqpill"><Icon name="check" size={11} /> Requested</em></div>
-      <div className="m3-ex-card"><Photo id="1449965408869-eaa3f722e40d" w={160} className="ph" /><div><b>Airport transfer</b><small>Mysuru airport → resort</small></div><em>₹2,200</em></div>
-      <div className="m3-ex-card"><Photo id="1495474472287-4d71bcdd2085" w={160} className="ph" /><div><b>Kaapi Estate Café</b><small>Partner · 15% off with your code</small></div><em className="m3-code">AMAL15</em></div>
-      <div className="m3-ex-foot"><Icon name="inbox" size={14} />My requests <span>1</span></div>
+      <div className="m3-ex-head"><b>Make it special</b></div>
+      {cards.map(([ph, a, b], i) => (
+        <div className={`m3-ex-card${i === 1 ? " hot" : ""}`} key={ph}>
+          <Photo id={ph} w={160} className="ph" /><div><Ln w={a} tone="dk" /><Ln w={b} /></div>
+          <em className={i === 1 ? "m3-reqpill" : "m4-pill"}>{i === 1 ? <><Icon name="check" size={11} /> Requested</> : null}</em>
+        </div>
+      ))}
+      <div className="m3-ex-foot"><Icon name="inbox" size={14} /><Ln w="66px" tone="lt" /><span>1</span></div>
     </div>
   );
 }
@@ -156,14 +163,12 @@ function ScreenExtras() {
 function ScreenBack() {
   return (
     <div className="m3-scr m4-wa">
-      <div className="m4-wa-top"><Photo id="1566073771259-6a8506099945" w={120} className="m4-wa-av" /><div><b>Amaltas Grove</b><small>Business account</small></div></div>
+      <div className="m4-wa-top"><Photo id="1566073771259-6a8506099945" w={120} className="m4-wa-av" /><div><Ln w={["76px", "50px"]} tone="lt" /></div></div>
       <div className="m4-wa-body">
-        <span className="m4-wa-day">After checkout</span>
-        <div className="m4-wa-in">Thank you for staying with us, Riya 🌿 How was your stay?<span className="m4-wa-btn">Rate your stay</span><i>11:02</i></div>
-        <div className="m4-wa-out">★★★★★ Loved the morning chai on the deck!<i>11:20 ✓✓</i></div>
-        <span className="m4-wa-day">29 Dec · Campaign</span>
-        <div className="m4-wa-in m4-wa-camp"><Photo id="1520250497591-112f2f40a3f4" w={400} /><b>New Year’s Eve at the Grove</b>Gala dinner by the pool and a bonfire under the stars. 15% off for returning guests.<span className="m4-wa-btn">Book direct</span><i>10:00</i></div>
-        <div className="m4-wa-out">Count us in! Same villa please 🥂<i>10:04 ✓✓</i></div>
+        <div className="m4-wa-in"><Ln w={["150px", "104px"]} /><span className="m4-wa-btn">Rate your stay</span></div>
+        <div className="m4-wa-out"><span className="m4-wa-stars">★★★★★</span><Ln w="112px" /></div>
+        <div className="m4-wa-in m4-wa-camp"><Photo id="1520250497591-112f2f40a3f4" w={400} /><Ln w="96px" tone="dk" /><Ln w={["170px", "124px"]} /><span className="m4-wa-btn">Book direct</span></div>
+        <div className="m4-wa-out"><Ln w="122px" /></div>
       </div>
     </div>
   );
@@ -182,10 +187,10 @@ function HeroPhone({ reduced }: { reduced: boolean }) {
 
   return (
     <div className="m3-hv" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="m3-arch" aria-hidden="true"><div className="m3-arch-jaali" /></div>
-      <div className="m3-phone" role="img" aria-label={`Guest phone, sample screen: ${MOMENTS[step].label}`}>
+      <div className="m3-arch" aria-hidden="true" data-float="-0.12"><div className="m3-arch-jaali" /></div>
+      <div className="m3-phone" data-float="0.04" role="img" aria-label={`Guest phone, sample screen: ${MOMENTS[step].label}`}>
         <div className="m3-notch" />
-        <div className="m3-url"><Icon name="link" size={11} />amaltasgrove.mehmaaan.in</div>
+        <div className="m3-url"><Icon name="link" size={11} /><Ln w="84px" /></div>
         <div className="m3-screens">
           {SCREENS.map((S, i) => (
             <div key={i} className={`m3-slide${i === step ? " on" : ""}${i < step ? " past" : ""}`} aria-hidden={i !== step}>
@@ -194,19 +199,17 @@ function HeroPhone({ reduced }: { reduced: boolean }) {
           ))}
         </div>
       </div>
-      <div className={`m3-chip m3-chip-wa${step === 0 ? " show" : ""}`}>
-        <div className="from"><i />Amaltas Grove · WhatsApp</div>
-        Hi Riya, check in before you arrive and skip the desk 🌿
-        <span>amaltasgrove.mehmaaan.in</span>
+      <div className={`m3-chip m3-chip-wa${step === 0 ? " show" : ""}`} data-float="0.16">
+        <div className="from"><i />WhatsApp</div><Ln w={["150px", "104px"]} />
       </div>
-      <div className={`m3-chip m3-chip-same${step === 1 ? " show" : ""}`}>
-        <strong>Checked in. Welcome!</strong>Their stay guide opens: Wi-Fi, rules, menus, help.
+      <div className={`m3-chip m3-chip-same${step === 1 ? " show" : ""}`} data-float="0.16">
+        <strong>Checked in</strong><Ln w="116px" />
       </div>
-      <div className={`m3-chip m3-chip-req${step === 2 ? " show" : ""}`}>
-        <span className="dot" /><div><strong>New request · Bonfire &amp; BBQ</strong>₹1,800 · Pool Villa 3</div><em>Confirm</em>
+      <div className={`m3-chip m3-chip-req${step === 2 ? " show" : ""}`} data-float="0.16">
+        <span className="dot" /><div><strong>New request</strong><Ln w="84px" /></div><em>Confirm</em>
       </div>
-      <div className={`m3-chip m3-chip-back${step === 3 ? " show" : ""}`}>
-        <strong>Guest CRM</strong>New Year offer sent to 128 past guests.
+      <div className={`m3-chip m3-chip-back${step === 3 ? " show" : ""}`} data-float="0.16">
+        <strong>Offer sent</strong><Ln w="124px" />
       </div>
       <div className="m3-steps" role="tablist" aria-label="Guest journey">
         {MOMENTS.map((m, i) => (
@@ -276,56 +279,46 @@ function useInView<T extends HTMLElement>(threshold = 0.35) {
 function CheckinMock({ reduced }: { reduced: boolean }) {
   const [ref, seen] = useInView<HTMLDivElement>(0.4);
   const go = seen || reduced;
-  const steps = [
-    ["Link sent on WhatsApp", "2 days before arrival", "send"],
-    ["Details and phone verified", "Riya Sharma + 1 guest", "users"],
-    ["ID uploaded and signed", "Aadhaar · compressed on the phone", "shield"],
-    ["Ready for your review", "Accept or ask for changes", "check"],
-  ];
+  const steps = [["Link sent", "send", "96px"], ["Details added", "users", "120px"], ["ID and signature", "shield", "104px"], ["Ready to review", "check", "84px"]];
   return (
-    <div className={`m4-ci${go ? " go" : ""}`} ref={ref} role="img" aria-label="Sample check-in timeline for one booking">
+    <div className={`m4-ci${go ? " go" : ""}`} ref={ref} data-float="0.09" role="img" aria-label="Sample check-in timeline for one booking">
       <div className="m4-ci-top">
-        <div><small>Booking AG0142 · 31 Dec – 2 Jan</small><b>Riya Sharma</b></div>
+        <div><Ln w="112px" tone="dk" /><Ln w="80px" /></div>
         <span className="m4-ci-status">Needs review</span>
       </div>
       <ol>
-        {steps.map(([t, s, ic], i) => (
+        {steps.map(([t, ic, w], i) => (
           <li key={t} style={{ transitionDelay: `${0.25 + i * 0.45}s` }}>
             <span><Icon name={ic} size={14} /></span>
-            <div><b>{t}</b><small>{s}</small></div>
+            <div><b>{t}</b><Ln w={w} /></div>
           </li>
         ))}
       </ol>
-      <div className="m4-ci-btns"><em>Request changes</em><em className="ok">Accept check-in</em></div>
+      <div className="m4-ci-btns"><em><Ln w="70px" /></em><em className="ok">Accept</em></div>
     </div>
   );
 }
 
 /* The old way: a paper register at the desk late at night, crossed out once in view */
 function DeskScene() {
-  const rows = [
-    ["R. Sharma", "Bengaluru", "", ""],
-    ["A. & M. Iyer", "Chennai", "XXXX 4421", "~"],
-    ["", "", "", ""],
-    ["", "", "", ""],
-  ];
+  const rows = [["62px", "48px", "", ""], ["54px", "40px", "46px", "22px"]];
   return (
     <div className="m4-desk" aria-label="Checking in the old way: a paper register at the desk at 11:42 at night">
       <div className="m4-desk-lamp" aria-hidden="true" />
-      <div className="m4-clock"><span aria-hidden="true"><i className="h" /><i className="m" /></span><div><b>11:42 PM</b><small>and you’re still at the desk</small></div></div>
-      <div className="m4-queue">
+      <div className="m4-clock"><span aria-hidden="true"><i className="h" /><i className="m" /></span><b>11:42 PM</b></div>
+      <div className="m4-queue" data-float="0.03">
         <span className="m4-q-ic" aria-hidden="true"><Icon name="users" size={16} /></span>
-        <div><b>3 guests at reception</b><small><i className="m4-pulse" aria-hidden="true" />Waited 10 min, still no keys</small></div>
+        <div><b>3 guests waiting</b><small><i className="m4-pulse" aria-hidden="true" /><Ln w="104px" tone="lt" /></small></div>
         <span className="m4-q-key" aria-hidden="true"><Icon name="key" size={16} /></span>
       </div>
-      <div className="m4-register" aria-hidden="true">
+      <div className="m4-register" aria-hidden="true" data-float="0.05">
         <b>Guest register</b>
-        <div className="m4-reg-head"><span>Name</span><span>From</span><span>ID no.</span><span>Sign</span></div>
-        {rows.map((r, i) => <div className="m4-reg-row" key={i}>{r.map((c, j) => <span key={j}>{c}</span>)}</div>)}
+        <div className="m4-reg-head">{["30px", "28px", "26px", "20px"].map((w) => <span key={w}><Ln w={w} /></span>)}</div>
+        {rows.map((r, i) => <div className="m4-reg-row" key={i}>{r.map((w, j) => <span key={j}>{w ? <Ln w={w} tone="dk" /> : null}</span>)}</div>)}
         <svg className="m4-reg-x" viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M18 30 L282 176" /><path d="M282 26 L18 180" /></svg>
       </div>
-      <div className="m4-copy" aria-hidden="true"><Icon name="shield" size={14} />Photocopy of ID?<small>Machine’s out of paper</small></div>
-      <div className="m4-stamp">Not anymore.</div>
+      <div className="m4-copy" aria-hidden="true" data-float="0.11"><Icon name="shield" size={14} />Photocopy of ID?<Ln w="84px" /></div>
+      <div className="m4-stamp" data-float="0.05">Not anymore.</div>
     </div>
   );
 }
@@ -334,22 +327,22 @@ function DeskScene() {
 
 function ReqBtn({ id, label, name, req, onReq }: { id: string; label: string; name?: string; req: string[]; onReq: (id: string, what: string) => void }) {
   const done = req.includes(id);
-  return <button type="button" className={`m4-rb${done ? " done" : ""}`} onClick={() => onReq(id, name || label)} disabled={done}>{done ? <><Icon name="check" size={11} />Requested</> : label}</button>;
+  return <button type="button" className={`m4-rb${done ? " done" : ""}`} aria-label={`${done ? "Requested" : label}: ${name || label}`} onClick={() => onReq(id, name || label)} disabled={done}>{done ? <><Icon name="check" size={11} />Requested</> : label}</button>;
 }
 
 function PortalSection({ k, req, onReq }: { k: string; req: string[]; onReq: (id: string, what: string) => void }) {
   switch (k) {
     case "announce":
-      return <div className="m4-ps m4-ann"><Icon name="megaphone" size={14} /><span>New Year’s Eve gala dinner by the pool, 31 Dec · 8 PM</span><ReqBtn id="gala" label="Reserve" name="Gala dinner" req={req} onReq={onReq} /></div>;
+      return <div className="m4-ps m4-ann"><Icon name="megaphone" size={14} /><span><Ln w={["94%", "62%"]} tone="lt" /></span><ReqBtn id="gala" label="Reserve" name="Gala dinner" req={req} onReq={onReq} /></div>;
     case "dining":
       return (
         <div className="m4-ps">
           <h6>Dining</h6>
           <div className="m4-dine">
             <Photo id="1414235077428-338989a2e8c0" w={500} />
-            <div><b>Kaveri, all-day restaurant</b><small>Coorg pandi curry, akki roti, wood-fired pizza · 7 AM – 11 PM</small><ReqBtn id="table" label="Book a table" name="Table at Kaveri" req={req} onReq={onReq} /></div>
+            <div><Ln w="82%" tone="dk" /><Ln w="96%" /><ReqBtn id="table" label="Book a table" name="Table at Kaveri" req={req} onReq={onReq} /></div>
           </div>
-          <div className="m4-buffet"><span><b>Breakfast buffet</b>7:30 – 10:30 AM · included</span><span><b>Saturday grill buffet</b>₹1,450 per person</span></div>
+          <div className="m4-buffet"><span><Ln w="46%" tone="dk" /><Ln w="66%" /></span><span><Ln w="54%" tone="dk" /><Ln w="38%" /></span></div>
         </div>
       );
     case "info":
@@ -357,30 +350,27 @@ function PortalSection({ k, req, onReq }: { k: string; req: string[]; onReq: (id
         <div className="m4-ps">
           <h6>Good to know</h6>
           <div className="m4-info">
-            <span><Icon name="wifi" size={14} /><small>Wi-Fi</small><b>coffee-hills-26</b></span>
-            <span><Icon name="pool" size={14} /><small>Infinity pool</small><b>7 AM – 8 PM</b></span>
-            <span><Icon name="clock" size={14} /><small>Checkout</small><b>11 AM</b></span>
-            <span><Icon name="shield" size={14} /><small>Quiet hours</small><b>10 PM – 7 AM</b></span>
+            {[["wifi", "60%"], ["pool", "80%"], ["clock", "50%"], ["shield", "70%"]].map(([ic, w]) => <span key={ic}><Icon name={ic} size={14} /><Ln w={["90%", w]} /></span>)}
           </div>
         </div>
       );
     case "exp":
       return (
         <div className="m4-ps">
-          <h6>Evenings at the Grove</h6>
+          <h6>Experiences</h6>
           <div className="m4-cards">
-            <div><Photo id="1475483768296-6163e08872a1" w={400} /><b>Bonfire night</b><small>Daily from 7 PM · free</small><ReqBtn id="bonfire" label="Join" name="Bonfire night" req={req} onReq={onReq} /></div>
-            <div><Photo id="1555396273-367ea4eb4db5" w={400} /><b>Estate BBQ</b><small>₹1,800 per couple</small><ReqBtn id="bbq" label="Book" name="Estate BBQ" req={req} onReq={onReq} /></div>
+            <div><Photo id="1475483768296-6163e08872a1" w={400} /><Ln w="78%" tone="dk" /><Ln w="58%" /><ReqBtn id="bonfire" label="Join" name="Bonfire night" req={req} onReq={onReq} /></div>
+            <div><Photo id="1555396273-367ea4eb4db5" w={400} /><Ln w="64%" tone="dk" /><Ln w="74%" /><ReqBtn id="bbq" label="Book" name="Estate BBQ" req={req} onReq={onReq} /></div>
           </div>
         </div>
       );
     case "partners":
       return (
         <div className="m4-ps">
-          <h6>Around Coorg, with our partners</h6>
-          <div className="m4-row"><span className="m4-ri"><Icon name="food" size={14} /></span><div><b>Kaapi Estate Café</b><small>15% off with code AMAL15</small></div><ReqBtn id="cafe" label="Reserve" name="Kaapi Estate Café" req={req} onReq={onReq} /></div>
-          <div className="m4-row"><span className="m4-ri"><Icon name="mountain" size={14} /></span><div><b>Tadiandamol sunrise trek</b><small>Guided · ₹1,200 per person</small></div><ReqBtn id="trek" label="Request" name="Sunrise trek" req={req} onReq={onReq} /></div>
-          <div className="m4-row"><span className="m4-ri"><Icon name="sparkle" size={14} /></span><div><b>Ayurveda spa, Madikeri</b><small>60 min · ₹2,800</small></div><ReqBtn id="spa" label="Request" name="Ayurveda spa" req={req} onReq={onReq} /></div>
+          <h6>Local partners</h6>
+          <div className="m4-row"><span className="m4-ri"><Icon name="food" size={14} /></span><div><Ln w="72%" tone="dk" /><Ln w="88%" /></div><ReqBtn id="cafe" label="Reserve" name="Kaapi Estate Café" req={req} onReq={onReq} /></div>
+          <div className="m4-row"><span className="m4-ri"><Icon name="mountain" size={14} /></span><div><Ln w="84%" tone="dk" /><Ln w="62%" /></div><ReqBtn id="trek" label="Request" name="Sunrise trek" req={req} onReq={onReq} /></div>
+          <div className="m4-row"><span className="m4-ri"><Icon name="sparkle" size={14} /></span><div><Ln w="66%" tone="dk" /><Ln w="50%" /></div><ReqBtn id="spa" label="Request" name="Ayurveda spa" req={req} onReq={onReq} /></div>
         </div>
       );
     case "upgrade":
@@ -389,7 +379,7 @@ function PortalSection({ k, req, onReq }: { k: string; req: string[]; onReq: (id
           <h6>Upgrade your stay</h6>
           <div className="m4-dine">
             <Photo id="1584132967334-10e028bd69f7" w={500} />
-            <div><b>Pool Villa with plunge pool</b><small>Coffee-estate view · +₹6,500 a night</small><ReqBtn id="upg" label="Upgrade" name="Pool Villa upgrade" req={req} onReq={onReq} /></div>
+            <div><Ln w="88%" tone="dk" /><Ln w="66%" /><ReqBtn id="upg" label="Upgrade" name="Pool Villa upgrade" req={req} onReq={onReq} /></div>
           </div>
         </div>
       );
@@ -397,11 +387,10 @@ function PortalSection({ k, req, onReq }: { k: string; req: string[]; onReq: (id
       return (
         <div className="m4-ps">
           <h6>Need anything?</h6>
-          <small className="m4-ps-sub">We usually respond within 10 minutes</small>
           <div className="m4-assist">
             {[["sparkle", "Housekeeping", "hk"], ["towel", "Extra towels", "tow"], ["drop", "Drinking water", "wat"], ["wrench", "Maintenance", "mnt"], ["bag", "Luggage help", "lug"], ["bell", "Call reception", "rec"]].map(([ic, n, id]) => {
               const done = req.includes(id);
-              return <button key={id} type="button" className={done ? "done" : ""} disabled={done} onClick={() => onReq(id, n)}><span><Icon name={done ? "check" : ic} size={15} /></span>{n}</button>;
+              return <button key={id} type="button" className={done ? "done" : ""} aria-label={n} disabled={done} onClick={() => onReq(id, n)}><span><Icon name={done ? "check" : ic} size={15} /></span><Ln w="34px" /></button>;
             })}
           </div>
         </div>
@@ -410,10 +399,9 @@ function PortalSection({ k, req, onReq }: { k: string; req: string[]; onReq: (id
       return (
         <div className="m4-ps">
           <h6>Rentals</h6>
-          <small className="m4-ps-sub">Explore Coorg at your own pace</small>
           <div className="m4-rentals">
-            {[["1558981806-ec527fa84c39", "Scooter", "Activa 125, two helmets", "₹600", "scooty"], ["1558981403-c5f9899a28bc", "Motorbike", "Royal Enfield Classic 350", "₹1,400", "rideb"], ["1449965408869-eaa3f722e40d", "Self-drive car", "Manual, 5 seats", "₹2,800", "car"]].map(([ph, n, d, p, id]) => (
-              <div key={id}><Photo id={ph} w={300} /><b>{n}</b><small>{d}</small><span><b>{p}</b><small>/day</small><ReqBtn id={id} label="Rent" name={n} req={req} onReq={onReq} /></span></div>
+            {[["1558981806-ec527fa84c39", "Scooter", "scooty"], ["1558981403-c5f9899a28bc", "Motorbike", "rideb"], ["1449965408869-eaa3f722e40d", "Self-drive car", "car"]].map(([ph, n, id]) => (
+              <div key={id}><Photo id={ph} w={300} /><div><Ln w="64%" tone="dk" /><Ln w="84%" /></div><span><Ln w="34px" /><ReqBtn id={id} label="Rent" name={n} req={req} onReq={onReq} /></span></div>
             ))}
           </div>
         </div>
@@ -424,7 +412,7 @@ function PortalSection({ k, req, onReq }: { k: string; req: string[]; onReq: (id
           <h6>Our story</h6>
           <div className="m4-dine">
             <Photo id="1501785888041-af3ef285b470" w={400} />
-            <div><b>A coffee estate since 1932</b><small>Four generations of the Ponnappa family have grown coffee and pepper on these hills. The villas came later; the welcome didn’t change.</small></div>
+            <div><Ln w="80%" tone="dk" /><Ln w={["100%", "92%", "96%", "60%"]} /></div>
           </div>
         </div>
       );
@@ -432,15 +420,15 @@ function PortalSection({ k, req, onReq }: { k: string; req: string[]; onReq: (id
       return (
         <div className="m4-ps m4-promo">
           <Photo id="1520250497591-112f2f40a3f4" w={600} />
-          <div><small>This week only</small><b>20% off at the Ayurveda spa</b><ReqBtn id="promo" label="Book now" name="Spa offer" req={req} onReq={onReq} /></div>
+          <div><Ln w="34%" tone="lt" /><Ln w="62%" tone="lt" /><ReqBtn id="promo" label="Book now" name="Spa offer" req={req} onReq={onReq} /></div>
         </div>
       );
     case "services":
       return (
         <div className="m4-ps">
           <h6>Make it yours</h6>
-          <div className="m4-row"><span className="m4-ri"><Icon name="key" size={14} /></span><div><b>Early check-in</b><small>Room ready from 10 AM · ₹1,500</small></div><ReqBtn id="early" label="Request" name="Early check-in" req={req} onReq={onReq} /></div>
-          <div className="m4-row"><span className="m4-ri"><Icon name="gift" size={14} /></span><div><b>Birthday surprise</b><small>Décor, cake and flowers · ₹3,200</small></div><ReqBtn id="bday" label="Request" name="Birthday surprise" req={req} onReq={onReq} /></div>
+          <div className="m4-row"><span className="m4-ri"><Icon name="key" size={14} /></span><div><Ln w="64%" tone="dk" /><Ln w="86%" /></div><ReqBtn id="early" label="Request" name="Early check-in" req={req} onReq={onReq} /></div>
+          <div className="m4-row"><span className="m4-ri"><Icon name="gift" size={14} /></span><div><Ln w="74%" tone="dk" /><Ln w="90%" /></div><ReqBtn id="bday" label="Request" name="Birthday surprise" req={req} onReq={onReq} /></div>
         </div>
       );
     case "amenities":
@@ -448,7 +436,7 @@ function PortalSection({ k, req, onReq }: { k: string; req: string[]; onReq: (id
         <div className="m4-ps">
           <h6>Amenities</h6>
           <div className="m4-amen">
-            {[["pool", "Infinity pool"], ["sparkle", "Spa"], ["users", "Gym"], ["book", "Library"], ["sun", "Yoga deck"], ["food", "Coffee bar"]].map(([ic, n]) => <span key={n}><Icon name={ic} size={14} />{n}</span>)}
+            {["pool", "sparkle", "users", "book", "sun", "food"].map((ic) => <span key={ic}><Icon name={ic} size={16} /><Ln w="34px" /></span>)}
           </div>
         </div>
       );
@@ -465,14 +453,14 @@ function PortalSection({ k, req, onReq }: { k: string; req: string[]; onReq: (id
       return (
         <div className="m4-ps">
           <h6>Getting here</h6>
-          <div className="m4-row"><span className="m4-ri"><Icon name="car" size={14} /></span><div><b>Mysuru airport → Amaltas Grove</b><small>Sedan · up to 4 guests · ₹2,200 one way</small></div><ReqBtn id="air" label="Book" name="Airport transfer" req={req} onReq={onReq} /></div>
+          <div className="m4-row"><span className="m4-ri"><Icon name="car" size={14} /></span><div><Ln w="88%" tone="dk" /><Ln w="70%" /></div><ReqBtn id="air" label="Book" name="Airport transfer" req={req} onReq={onReq} /></div>
         </div>
       );
     case "directions":
       return (
         <div className="m4-ps">
           <h6>Find us</h6>
-          <div className="m4-row"><span className="m4-ri"><Icon name="map" size={14} /></span><div><b>Madikeri, Coorg</b><small>5 hrs from Bengaluru · 3 hrs from Mysuru</small></div><span className="m4-rb">Directions</span></div>
+          <div className="m4-row"><span className="m4-ri"><Icon name="map" size={14} /></span><div><Ln w="60%" tone="dk" /><Ln w="84%" /></div><span className="m4-rb">Directions</span></div>
         </div>
       );
     case "feedback":
@@ -486,7 +474,7 @@ function PortalSection({ k, req, onReq }: { k: string; req: string[]; onReq: (id
       return (
         <div className="m4-ps">
           <h6>Come back soon</h6>
-          <div className="m4-row"><span className="m4-ri"><Icon name="heart" size={14} /></span><div><b>Book direct, 10% off</b><small>For returning guests, any dates</small></div><ReqBtn id="again" label="Request dates" name="Direct booking" req={req} onReq={onReq} /></div>
+          <div className="m4-row"><span className="m4-ri"><Icon name="heart" size={14} /></span><div><Ln w="72%" tone="dk" /><Ln w="88%" /></div><ReqBtn id="again" label="Request" name="Direct booking" req={req} onReq={onReq} /></div>
         </div>
       );
     case "explore":
@@ -494,8 +482,8 @@ function PortalSection({ k, req, onReq }: { k: string; req: string[]; onReq: (id
         <div className="m4-ps">
           <h6>Our other stays</h6>
           <div className="m4-cards">
-            <div><Photo id="1520250497591-112f2f40a3f4" w={400} /><b>Amaltas Bay</b><small>Gokarna, Karnataka</small></div>
-            <div><Photo id="1470770841072-f978cf4d019e" w={400} /><b>Amaltas Ridge</b><small>Munnar, Kerala</small></div>
+            <div><Photo id="1520250497591-112f2f40a3f4" w={400} /><Ln w="60%" tone="dk" /><Ln w="80%" /></div>
+            <div><Photo id="1470770841072-f978cf4d019e" w={400} /><Ln w="70%" tone="dk" /><Ln w="56%" /></div>
           </div>
         </div>
       );
@@ -505,17 +493,17 @@ function PortalSection({ k, req, onReq }: { k: string; req: string[]; onReq: (id
 }
 
 /* Everything a stay can show: scattered component cards around the live preview */
-const COMPONENTS: { name: string; note: string; icon: string; sec: string; photo?: string; x: number; y: number; r: number }[] = [
-  { name: "Welcome", note: "Your cover photo, their name", icon: "home", sec: "welcome", photo: "1566073771259-6a8506099945", x: 41, y: 10, r: -3 },
-  { name: "Your brand", note: "Logo, colours, fonts", icon: "palette", sec: "brand", x: 69, y: 40, r: 3 },
-  { name: "Room upgrades", note: "Pool Villa · +₹6,500 / night", icon: "upgrade", sec: "upgrade", photo: "1584132967334-10e028bd69f7", x: 44, y: 140, r: 2 },
-  { name: "Restaurant & menu", note: "Order to the room", icon: "food", sec: "dining", x: 71, y: 170, r: -3 },
-  { name: "Wi-Fi & house rules", note: "coffee-hills-26", icon: "wifi", sec: "info", x: 40, y: 270, r: 3 },
-  { name: "Amenities", note: "Pool, spa, gym, library", icon: "pool", sec: "amenities", photo: "1520250497591-112f2f40a3f4", x: 68, y: 300, r: -2 },
-  { name: "Experiences", note: "Bonfire, BBQ, treks", icon: "fire", sec: "exp", x: 44, y: 400, r: -3 },
-  { name: "Local partners", note: "Cafés, treks, spas", icon: "handshake", sec: "partners", photo: "1495474472287-4d71bcdd2085", x: 71, y: 430, r: 3 },
-  { name: "Scooters & cars", note: "From ₹600 a day", icon: "scooter", sec: "rentals", photo: "1558981806-ec527fa84c39", x: 41, y: 530, r: 2 },
-  { name: "Guest assistance", note: "Towels, housekeeping", icon: "bell", sec: "assist", x: 44, y: 660, r: -2 },
+const COMPONENTS: { name: string; icon: string; sec: string; photo?: string; x: number; y: number; r: number }[] = [
+  { name: "Welcome", icon: "home", sec: "welcome", photo: "1566073771259-6a8506099945", x: 41, y: 10, r: -3 },
+  { name: "Your brand", icon: "palette", sec: "brand", x: 69, y: 40, r: 3 },
+  { name: "Room upgrades", icon: "upgrade", sec: "upgrade", photo: "1584132967334-10e028bd69f7", x: 44, y: 140, r: 2 },
+  { name: "Restaurant & menu", icon: "food", sec: "dining", x: 71, y: 170, r: -3 },
+  { name: "Wi-Fi & house rules", icon: "wifi", sec: "info", x: 40, y: 270, r: 3 },
+  { name: "Amenities", icon: "pool", sec: "amenities", photo: "1520250497591-112f2f40a3f4", x: 68, y: 300, r: -2 },
+  { name: "Experiences", icon: "fire", sec: "exp", x: 44, y: 400, r: -3 },
+  { name: "Local partners", icon: "handshake", sec: "partners", photo: "1495474472287-4d71bcdd2085", x: 71, y: 430, r: 3 },
+  { name: "Scooters & cars", icon: "scooter", sec: "rentals", photo: "1558981806-ec527fa84c39", x: 41, y: 530, r: 2 },
+  { name: "Guest assistance", icon: "bell", sec: "assist", x: 44, y: 660, r: -2 },
 ];
 
 const CURATE = ["extras", "story", "brand", "amenities", "menu", "experiences", "house rules", "local partners"];
@@ -576,33 +564,35 @@ function PortalShowcase({ head }: { head: ReactNode }) {
             type="button"
             data-name={c.name}
             className={`m4-comp${active === c.name ? " on" : ""}`}
-            style={{ ["--r" as string]: `${c.r * 0.6}deg`, ["--d" as string]: `${(i % 7) * 0.6}s` }}
+            data-float={[0.05, 0.11, 0.07, 0.13][i % 4]}
+            data-float-wide=""
+            style={{ ["--r" as string]: `${c.r * 0.6}deg` }}
             onClick={() => pick(c)}
           >
             {c.photo ? <Photo id={c.photo} w={160} className="m4-comp-ph" /> : <span className="m4-comp-ic"><Icon name={c.icon} size={15} /></span>}
-            <span><b>{c.name}</b><small>{c.note}</small></span>
+            <span><b>{c.name}</b><small><Ln w={`${52 + ((i * 23) % 40)}px`} /></small></span>
           </button>
         ))}
-        <div className="m4-comp m4-more" style={{ ["--r" as string]: "-1deg", ["--d" as string]: "1.2s" }}>
+        <div className="m4-comp m4-more" data-float="0.09" data-float-wide="" style={{ ["--r" as string]: "-1deg" }}>
           <span className="m4-comp-ic"><Icon name="plus" size={15} /></span>
-          <span><b>And many more…</b><small>Anything your stay offers</small></span>
+          <span><b>And many more…</b><small><Ln w="78px" /></small></span>
         </div>
       </div>
       </div>
       <div className="m4-b-preview">
-        <div className="m3-phone m4-phone">
+        <div className="m3-phone m4-phone" data-float="0.05">
           <div className="m3-notch" />
           <div className="m4-pv">
             <div className={`m4-pv-head${hl("brand")}`}><span className="m3-logo">AG</span><b>Amaltas Grove</b><span className="m4-pv-req"><Icon name="inbox" size={14} />{req.length ? <i>{req.length}</i> : null}</span></div>
             <div className="m4-pv-scroll" ref={scroller}>
               <div className={`m4-pv-hero${hl("welcome")}${hl("brand")}`}>
                 <Photo id="1566073771259-6a8506099945" w={700} />
-                <div><small>Resort &amp; Spa · Coorg</small><b>Welcome, Riya</b><span>Pool Villa 3 · 31 Dec – 2 Jan</span></div>
+                <div><b>Welcome, Riya</b><Ln w="120px" tone="lt" /></div>
               </div>
               {PV_ORDER.map((k) => (
                 <div key={k} data-sec={k} className={`m4-pv-in${hl(k)}`}><PortalSection k={k} req={req} onReq={onReq} /></div>
               ))}
-              <div className="m4-pv-foot">Amaltas Grove · Madikeri, Coorg</div>
+              <div className="m4-pv-foot"><Ln w="96px" /></div>
             </div>
             <div className={`m4-toast${toast ? " show" : ""}`}><Icon name="check" size={13} />{toast || "Request sent"}</div>
           </div>
@@ -615,47 +605,14 @@ function PortalShowcase({ head }: { head: ReactNode }) {
 /* ---------------- CRM campaign ---------------- */
 
 const CAMPAIGNS = [
-  {
-    tab: "New Year’s Eve", title: "New Year’s Eve at Amaltas Grove", photo: "1520250497591-112f2f40a3f4", aud: "Stayed in 2025–26", count: 128,
-    msg: "Hi {first_name}, ring in 2027 with us 🌿 Gala dinner by the pool, bonfire and live music. Returning guests get 15% off when they book direct.", link: "amaltasgrove.mehmaaan.in/nye",
-    replies: [
-      { n: "Ananya K.", t: "Count us in! 2 adults, same villa as last year? 🥂" },
-      { n: "Vikram & Meera", t: "Is the pool villa free 30 Dec to 2 Jan?" },
-      { n: "Rohit S.", t: "Booked through the link. See you at the bonfire 🔥" },
-      { n: "The Iyer family", t: "Can kids join the gala dinner?" },
-    ],
-  },
-  {
-    tab: "Diwali weekend", title: "Diwali at the Grove", photo: "1566073771259-6a8506099945", aud: "Families", count: 86,
-    msg: "Hi {first_name}, light up Diwali in the hills 🪔 Diyas on every villa, a festive thali and rangoli with the kids. 3 nights for the price of 2 when you book direct.", link: "amaltasgrove.mehmaaan.in/diwali",
-    replies: [
-      { n: "Priya M.", t: "The kids loved it last year. 3 nights from 31 Oct please!" },
-      { n: "Sameer & Neha", t: "Do you have a villa for 6 adults?" },
-      { n: "The Rao family", t: "Booked! Can we pre-order the thali?" },
-      { n: "Karan J.", t: "Will there be fireworks, or a quiet Diwali?" },
-    ],
-  },
-  {
-    tab: "Monsoon escape", title: "Monsoon in Coorg", photo: "1470770841072-f978cf4d019e", aud: "Stayed 2+ times", count: 54,
-    msg: "Hi {first_name}, the estate is at its greenest 🌧️ Waterfall walks, hot filter coffee and a fireplace by evening. Weekday stays 25% off for returning guests.", link: "amaltasgrove.mehmaaan.in/monsoon",
-    replies: [
-      { n: "Aditi S.", t: "We’ve been waiting for this! Any dates in July?" },
-      { n: "Nikhil P.", t: "Is the road okay in heavy rain?" },
-      { n: "Farah & Imran", t: "Booked 3 weekdays, see you soon ☕" },
-      { n: "Varun T.", t: "Can we do the waterfall walk with a guide?" },
-    ],
-  },
-  {
-    tab: "Anniversary", title: "Happy anniversary, from the Grove", photo: "1584132967334-10e028bd69f7", aud: "Stayed this month last year", count: 12,
-    msg: "Hi {first_name}, a year ago you stayed with us 💛 Come back to celebrate: a candle-lit dinner and a free upgrade to the Pool Villa when you book direct.", link: "amaltasgrove.mehmaaan.in/again",
-    replies: [
-      { n: "Meghna & Arjun", t: "This made our day! Booking for our anniversary weekend." },
-      { n: "Sana K.", t: "Can you add a cake on the first night?" },
-      { n: "Dev R.", t: "Booked. Same villa if possible 🙏" },
-      { n: "Tara V.", t: "So thoughtful, thank you! Next month works." },
-    ],
-  },
+  { tab: "New Year’s Eve", title: "New Year’s Eve at Amaltas Grove", photo: "1520250497591-112f2f40a3f4", count: 128 },
+  { tab: "Diwali weekend", title: "Diwali at the Grove", photo: "1566073771259-6a8506099945", count: 86 },
+  { tab: "Monsoon escape", title: "Monsoon in Coorg", photo: "1470770841072-f978cf4d019e", count: 54 },
+  { tab: "Anniversary", title: "Happy anniversary, from the Grove", photo: "1584132967334-10e028bd69f7", count: 12 },
 ];
+
+/* Replies are grey bars: width of the name, then of each line of text */
+const REPLIES = [["64px", "210px"], ["92px", "168px", "120px"], ["56px", "228px"], ["80px", "150px"]];
 
 function CampaignDemo({ reduced }: { reduced: boolean }) {
   const [ref, seen] = useInView<HTMLDivElement>(0.45);
@@ -669,7 +626,7 @@ function CampaignDemo({ reduced }: { reduced: boolean }) {
     clear(); setShown(0); setPhase("sending");
     const at = (ms: number, f: () => void) => timers.current.push(window.setTimeout(f, reduced ? 0 : ms));
     at(1500, () => setPhase("sent"));
-    c.replies.forEach((_, i) => at(2300 + i * 1300, () => setShown(i + 1)));
+    REPLIES.forEach((_, i) => at(2300 + i * 1300, () => setShown(i + 1)));
     // 10 seconds after sending, the card resets so the visitor can press Send themselves
     if (!reduced) at(11500, () => { setShown(0); setPhase("draft"); });
   };
@@ -689,7 +646,7 @@ function CampaignDemo({ reduced }: { reduced: boolean }) {
   const sent = phase === "sent";
   return (
     <div className="m4-crm" ref={ref} data-rv>
-      <div className="m4-camp">
+      <div className="m4-camp" data-float="0.03">
         <div className="m4-camp-tabs" role="tablist" aria-label="Campaign examples">
           {CAMPAIGNS.map((x, i) => <button key={x.tab} type="button" role="tab" aria-selected={i === ci} className={i === ci ? "on" : ""} onClick={() => choose(i)}>{x.tab}</button>)}
         </div>
@@ -698,10 +655,9 @@ function CampaignDemo({ reduced }: { reduced: boolean }) {
           <em className={phase}>{phase === "draft" ? "Ready to send" : phase === "sending" ? "Sending…" : "Sent"}</em>
         </div>
         <h4 key={c.title} className="m4-fadein">{c.title}</h4>
-        <div className="m4-msg m4-fadein" key={c.link}>
+        <div className="m4-msg m4-fadein" key={c.tab}>
           <Photo id={c.photo} w={600} />
-          <p>{c.msg}</p>
-          <span className="m4-msg-link">{c.link}</span>
+          <div className="m4-msg-ln"><Ln w={["94%", "100%", "62%"]} /><Ln w="38%" tone="dk" /></div>
         </div>
         <div className="m4-bar"><i className={phase} /></div>
         <div className="m4-send-wrap">
@@ -711,7 +667,7 @@ function CampaignDemo({ reduced }: { reduced: boolean }) {
           <span className={`m4-tap${press ? " go" : ""}`} aria-hidden="true" />
         </div>
       </div>
-      <div className="m4-replies">
+      <div className="m4-replies" data-float="0.09">
         <div className="m4-stats">
           <span><b>{sent ? c.count : 0}</b>Delivered</span>
           <span><b>{sent ? Math.min(c.count, Math.round(c.count * 0.48) + shown * Math.max(1, Math.round(c.count / 12))) : 0}</b>Read</span>
@@ -720,8 +676,8 @@ function CampaignDemo({ reduced }: { reduced: boolean }) {
         </div>
         <div className="m4-thread">
           {!sent ? <p className="m4-wait">{phase === "draft" ? "Replies from your guests appear here." : "Delivering on WhatsApp…"}</p> : null}
-          {c.replies.slice(0, shown).map((r) => (
-            <div className="m4-reply" key={r.n}><span className="m4-av">{r.n[0]}</span><div><b>{r.n}</b><p>{r.t}</p></div></div>
+          {REPLIES.slice(0, shown).map(([name, ...text], i) => (
+            <div className="m4-reply" key={i}><span className="m4-av"><Icon name="users" size={15} /></span><div><Ln w={name} tone="dk" /><Ln w={text} /></div></div>
           ))}
         </div>
         </div>
@@ -738,6 +694,7 @@ export function LandingPage({ startOpen = false }: { startOpen?: boolean }) {
   const [open, setOpen] = useState(startOpen || params.get("register") === "1");
   const reduced = useReducedMotion();
   useReveal();
+  useFloat(reduced);
 
   useEffect(() => {
     if (params.get("register") === "1") setOpen(true);
@@ -833,7 +790,7 @@ export function LandingPage({ startOpen = false }: { startOpen?: boolean }) {
             <p className="m4-trust-lead">Good hosting is personal. Your guest information should be treated that way, too.</p>
             <p className="m4-promise">Mehmaaan · Our promise</p>
           </div>
-          <div className="m4-door" aria-hidden="true">
+          <div className="m4-door" aria-hidden="true" data-float="0.08">
             <svg viewBox="0 0 360 420" fill="none">
               <path d="M0 420V180A180 180 0 0 1 360 180V420" stroke="#F8F5EF" strokeOpacity="0.22" />
               <path d="M24 420V180A156 156 0 0 1 336 180V420" stroke="#F8F5EF" strokeOpacity="0.4" />
@@ -848,9 +805,9 @@ export function LandingPage({ startOpen = false }: { startOpen?: boolean }) {
       <section className="mv-cta">
         <p className="mh-kicker">Speak to an expert</p>
         <div className="m4-cta-title">
-          <img className="m4-orn" src={asset("/landing/usp-left.svg")} alt="" />
+          <img className="m4-orn" data-float="0.1" src={asset("/landing/usp-left.svg")} alt="" />
           <h2>Welcome them once. <em>Welcome them back.</em></h2>
-          <img className="m4-orn r" src={asset("/landing/usp-left.svg")} alt="" />
+          <img className="m4-orn r" data-float="-0.1" src={asset("/landing/usp-left.svg")} alt="" />
         </div>
         <p className="mv-cta-sub">Web check-in, guest portal, extras and guest CRM on one plan.</p>
         <div className="mh-actions">
