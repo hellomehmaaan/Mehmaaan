@@ -1,20 +1,15 @@
 // Adds every "Book a demo" and "Write to us" enquiry from mehmaaan.in to this Google Sheet.
-// Lives in the sheet under Extensions > Apps Script, deployed as a web app
-// (Execute as: Me, Who has access: Anyone). Its URL is SHEETS_WEBHOOK in Vercel.
+// Lives in the Apps Script project "Mehmaaan website enquiries" (hellomehmaaan account), deployed
+// as a web app (Execute as: Me, Who has access: Anyone). Its URL is SHEETS_WEBHOOK in Vercel.
+var SHEET_ID = "<id from the Google Sheet's address>";
 var SHEET_NAME = "Enquiries";
-var HEADERS = ["Received (IST)", "Form", "Name", "Phone or email", "Company", "Property or link", "Message"];
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
   try {
     var body = JSON.parse(e.postData.contents);
     lock.waitLock(6000);
-    var book = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = book.getSheetByName(SHEET_NAME);
-    if (!sheet) {
-      sheet = book.insertSheet(SHEET_NAME);
-      sheet.appendRow(HEADERS);
-    }
+    var sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_NAME);
     var note = body.property === "Note to founders";
     sheet.appendRow([
       new Date(),
