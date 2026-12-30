@@ -266,3 +266,10 @@ The prototype state is one JSON document (`AppState`, see `studio/src/types.ts`)
 - Keep jsonb blobs bounded (existing checks: answers/extra < 32 KB, export filters < 4 KB). Add a similar cap on the portal draft (e.g. < 512 KB) and keep images out of it (store references only).
 - Images are encoded client-side (§5a) to stay off paid image transformation.
 - Run `supabase/tests/db_tests.sql` and the Supabase advisors (security + performance) before going live.
+
+## 11. Marketing site enquiries (Decided 30 Dec, PR 22)
+
+- "Book a demo" and "Write to us" post to `api/early-access.js`, which saves to the Supabase table `early_access`
+  **and** a Google Sheet (`SHEETS_WEBHOOK` = web app URL of `scripts/early-access.gs`, production only). The visitor
+  sees an error only if both saves fail.
+- `early_access` requires a contact of 3+ characters. "Write to us" doesn't ask for one, so it is saved as "Not given".

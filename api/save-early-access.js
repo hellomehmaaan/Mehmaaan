@@ -31,41 +31,55 @@ export function registrationFrom(body) {
   };
 }
 
+const TIMEOUT_MS = 8000;
+
+async function saveToSupabase(url, key, r) {
+  const response = await fetch(`${url.replace(/\/$/, "")}/rest/v1/early_access`, {
+    method: "POST",
+    headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify({
+      name: r.name.slice(0, 200),
+      // The table refuses an empty contact, and "Write to us" notes don't ask for one.
+      contact: r.contact.slice(0, 200) || "Not given",
+      company: r.company.slice(0, 200),
+      property: r.property.slice(0, 500),
+      message: r.message.slice(0, 2000),
+    }),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (!response.ok) throw new Error(`Supabase answered ${response.status}`);
+}
+
+// The Google Sheet's Apps Script (scripts/early-access.gs) adds the row. It answers
+// 200 with an HTML page when it fails, so only its own {"ok":true} counts as saved.
+async function saveToSheet(webhook, r) {
+  const response = await fetch(webhook, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(r),
+    redirect: "follow",
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  const answer = await response.json().catch(() => null);
+  if (!response.ok || answer?.ok !== true) throw new Error(`Google Sheet answered ${response.status}`);
+}
+
+// Every enquiry goes to both the database and the Google Sheet. The visitor only sees
+// an error when neither could save it, so one of them being down never loses a lead.
 export async function saveEarlyAccess(body) {
   const parsed = registrationFrom(body);
   if (parsed.error) return { ok: false, error: parsed.error };
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_PUBLISHABLE_KEY;
-  if (supabaseUrl && supabaseKey) {
-    const r = parsed.row;
-    const response = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/early_access`, {
-      method: "POST",
-      headers: {
-        apikey: supabaseKey,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal",
-      },
-      body: JSON.stringify({
-        name: r.name.slice(0, 200),
-        contact: r.contact.slice(0, 200),
-        company: r.company.slice(0, 200),
-        property: r.property.slice(0, 500),
-        message: r.message.slice(0, 2000),
-      }),
-    });
-    if (!response.ok) return { ok: false, error: "We couldn’t save that. Please try again." };
-    return { ok: true };
-  }
-  const webhook = process.env.SHEETS_WEBHOOK;
-  if (webhook) {
-    const response = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(parsed.row),
-      redirect: "follow",
-    });
-    if (!response.ok) return { ok: false, error: "We couldn’t save that. Please try again." };
-    return { ok: true };
+  const { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SHEETS_WEBHOOK } = process.env;
+  const saves = [];
+  if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) saves.push(saveToSupabase(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, parsed.row));
+  if (SHEETS_WEBHOOK) saves.push(saveToSheet(SHEETS_WEBHOOK, parsed.row));
+  if (saves.length) {
+    const results = await Promise.allSettled(saves);
+    for (const result of results) {
+      if (result.status === "rejected") console.error("Enquiry save failed:", result.reason?.message);
+    }
+    if (results.some((result) => result.status === "fulfilled")) return { ok: true };
+    return { ok: false, error: "We couldn’t save that. Please try again." };
   }
   if (process.env.VERCEL) return { ok: false, error: "We couldn’t save that right now. Please try again in a moment." };
   const file = join(process.cwd(), "data", "early-access.jsonl");
