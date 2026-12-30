@@ -39,7 +39,8 @@ async function saveToSupabase(url, key, r) {
     headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" },
     body: JSON.stringify({
       name: r.name.slice(0, 200),
-      contact: r.contact.slice(0, 200),
+      // The table refuses an empty contact, and "Write to us" notes don't ask for one.
+      contact: r.contact.slice(0, 200) || "Not given",
       company: r.company.slice(0, 200),
       property: r.property.slice(0, 500),
       message: r.message.slice(0, 2000),
