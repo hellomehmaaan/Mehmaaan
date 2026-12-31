@@ -22,8 +22,8 @@ function ProductLinks() {
   ));
 }
 
-/** Header for the public pages. `cta={false}` hides "Book a demo" on pages that already show the form. */
-export function SiteHeader({ cta = true }: { cta?: boolean }) {
+/** Header for the public pages. `cta={false}` hides "Book a demo"; `cta="#book"` jumps to a form further down the same page. */
+export function SiteHeader({ cta = true }: { cta?: boolean | `#${string}` }) {
   const { loggedIn } = useStore();
   const { pathname } = useLocation();
   const id = useId();
@@ -72,6 +72,15 @@ export function SiteHeader({ cta = true }: { cta?: boolean }) {
   // The products page link of the current page also closes the menu when clicked again
   const closeAll = () => { setProducts(false); setMenu(false); };
 
+  const ctaLabel = (
+    <>
+      Book a demo
+      <svg className="mh-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </>
+  );
+
   return (
     <header className="mh-header sh" ref={headerRef}>
       <nav className="mh-nav sh-nav" aria-label="Main">
@@ -109,13 +118,10 @@ export function SiteHeader({ cta = true }: { cta?: boolean }) {
 
         <div className="sh-end">
           {loggedIn ? <Link to="/app/bookings" className="sh-link sh-hosts">For hosts</Link> : null}
-          {cta ? (
-            <Link className="mh-btn mh-btn-head" to="/demo">
-              Book a demo
-              <svg className="mh-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </Link>
+          {typeof cta === "string" ? (
+            <a className="mh-btn mh-btn-head" href={cta}>{ctaLabel}</a>
+          ) : cta ? (
+            <Link className="mh-btn mh-btn-head" to="/demo">{ctaLabel}</Link>
           ) : null}
           <button ref={burgerRef} type="button" className="sh-burger" aria-expanded={menu} aria-controls={`${id}-menu`} aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu((v) => !v)}>
             <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
