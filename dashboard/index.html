@@ -2179,8 +2179,8 @@ function fbForm(){const F=S.FBF,pv=U.fbpv??!isMob(),ov=ovId();
  <div class="row" style="margin-top:12px;gap:8px">${Object.entries(FQT).map(([k,[l,ico]])=>`<button class="btn line sm" data-a="fbqadd" data-t="${k}">${ic('plus')}${l}</button>`).join('')}</div>
  <h2 style="font-size:17px;margin:26px 0 10px">After they submit</h2>
  <div class="panel"><label class="field"><span>Thank-you message</span><textarea data-i="fbf" data-k="thanks" style="min-height:64px">${esc(F.thanks)}</textarea></label>
-  <div class="setrow" style="margin-top:14px;padding-bottom:4px"><div><b>Ask happy guests for a public review</b><p class="small mute" style="margin-top:2px">Guests who rate you highly see a button to post a review.</p></div><input type="checkbox" class="tog" data-c="fbrev" ${F.review.on?'checked':''} aria-label="Ask for a public review"></div>
-  ${F.review.on?`<div class="grid g2" style="margin-top:8px"><label class="field"><span>Show it when the overall rating is</span><select data-c="fbrmin">${[5,4,3].map(n=>`<option value="${n}" ${F.review.min===n?'selected':''}>${n===5?'5 stars':n+' stars or more'}</option>`).join('')}</select></label><label class="field"><span>Review link</span><input type="text" data-i="fbrurl" value="${esc(F.review.url)}" placeholder="Google, TripAdvisor or Airbnb review link"></label></div>`:''}</div>
+  <div class="setrow" style="margin-top:14px;padding-bottom:4px"><div><b>Ask guests for a public review</b><p class="small mute" style="margin-top:2px">After they submit, every guest sees a button to post a review, whatever rating they gave.</p></div><input type="checkbox" class="tog" data-c="fbrev" ${F.review.on?'checked':''} aria-label="Ask for a public review"></div>
+  ${F.review.on?`<div style="margin-top:8px"><label class="field"><span>Review link</span><input type="text" data-i="fbrurl" value="${esc(F.review.url)}" placeholder="Google, TripAdvisor or Airbnb review link"></label></div>`:''}</div>
  </div>${pv?`<div class="prevcol"><div class="phone"><div class="pi" id="fbpvw">${fbScreen(null,true)}</div></div></div>`:''}</div>`;
 }
 const fbPv=()=>{const p=$('#fbpvw');if(p)p.innerHTML=fbScreen(null,true)};
@@ -2191,7 +2191,6 @@ I.fbrurl=el=>{S.FBF.review.url=el.value.trim();save()};
 A.fbqt=el=>{S.FBF.fields.find(f=>f.id===el.dataset.q).t=el.dataset.t;save();render()};
 C.fbqreq=el=>{S.FBF.fields.find(f=>f.id===el.dataset.q).req=el.checked;save();fbPv()};
 C.fbrev=el=>{S.FBF.review.on=el.checked;save();render()};
-C.fbrmin=el=>{S.FBF.review.min=+el.value;save()};
 A.fbqmv=el=>{const L=S.FBF.fields,i=L.findIndex(f=>f.id===el.dataset.q),j=i+ +el.dataset.d;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];save();render()};
 A.fbqdel=el=>{const L=S.FBF.fields;if(L.length<2){toast('Keep at least one question');return}const i=L.findIndex(f=>f.id===el.dataset.q),x=L.splice(i,1)[0];save();render();toast('Question removed',()=>{L.splice(i,0,x);save();render()})};
 A.fbqadd=el=>{const t=el.dataset.t,x={id:uid('q'),t,l:t==='stars'?'How would you rate…':t==='short'?'':'Anything else you’d like to tell us?',req:false};S.FBF.fields.push(x);save();render();setTimeout(()=>{const i=$(`[data-i=fbql][data-q="${x.id}"]`);i?.focus();i?.select()},30)};
@@ -2218,9 +2217,9 @@ function fbScreen(b,preview){
  const F=S.FBF,p=b?prop(b.p):S.P[0],st=preview?{ans:{}}:FG,na=preview?'noop':'';
  const wrap=h=>`<div style="--bc:${p.col};display:flex;flex-direction:column;min-height:100%">${h}</div>`;
  const head=`<div class="gtop gbrand">${brandMark(p,'bm')}<b>${esc(p.brand||S.ws.brand)}</b></div>`;
- if(!preview&&FG.done){const rv=F.review,show=rv.on&&rv.url&&FG.score>=rv.min;
+ if(!preview&&FG.done){const rv=F.review,show=rv.on&&rv.url;
   return `${head}<div class="gb" style="text-align:center"><div class="tick">${ic('check')}</div><h1 class="fbh">Thank you${FG.name?', '+esc(FG.name.split(' ')[0]):''}</h1><p class="mute">${esc(F.thanks)}</p>
-  ${show?`<div class="panel" style="text-align:left;margin-top:4px"><b>Glad you enjoyed it</b><p class="small mute" style="margin-top:4px">A short public review helps other travellers find ${esc(p.brand||S.ws.brand)}.</p><a class="btn wide" style="margin-top:12px" href="${esc(rv.url)}" target="_blank" rel="noopener">${ic('star')}Write a review</a></div>`:''}
+  ${show?`<div class="panel" style="text-align:left;margin-top:4px"><b>Share your experience</b><p class="small mute" style="margin-top:4px">A short public review helps other travellers find ${esc(p.brand||S.ws.brand)}.</p><a class="btn wide" style="margin-top:12px" href="${esc(rv.url)}" target="_blank" rel="noopener">${ic('star')}Write a review</a></div>`:''}
   <button class="btn quiet wide" data-a="fgagain">Someone else from your group? Add their feedback</button></div>`}
  return wrap(fbBody());function fbBody(){
  return `${head}<div class="gb" style="gap:20px"><div><h1 class="fbh">${esc(F.title||'How was your stay?')}</h1>${F.intro?`<p class="mute" style="margin-top:8px">${esc(F.intro)}</p>`:''}<p class="xs mute" style="margin-top:8px">${esc(p.name)}${b?` · ${fd(b.a)} to ${fd(b.d)}`:''}</p></div>

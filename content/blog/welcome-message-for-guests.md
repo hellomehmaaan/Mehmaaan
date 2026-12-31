@@ -113,9 +113,9 @@ You can read more about this in our guide to [Form C for foreign guests](/blog/f
 
 > Hi [Name], how was your stay at [Property]? We'd love two minutes of honest feedback: [feedback link]. It really helps a small place like ours.
 
-**Review request for happy guests**
+**Review request**
 
-> So glad you enjoyed it, [Name]! If you have a moment, a review on [Google / Airbnb] would mean a lot to us: [review link].
+> Thank you for staying with us, [Name]! If you have a moment, an honest review on [Google / Airbnb] would mean a lot to us: [review link].
 
 Our guide to [replying to guest reviews](/blog/reply-to-guest-reviews) has templates for the replies.
 

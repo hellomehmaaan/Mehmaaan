@@ -68,7 +68,7 @@ For in-stay problems, don't wait: a quick "Is everything okay with the room?" on
 
 1. **Thank everyone.** A one-line reply goes a long way.
 2. **Fix the repeats.** One complaint about a pillow is preference; five is a purchase.
-3. **Invite happy guests to review you** on Google, Booking.com or Airbnb. Our guide on [replying to guest reviews](/blog/reply-to-guest-reviews) covers this.
+3. **Invite every guest to review you** on Google, Booking.com or Airbnb, not only the happy ones. Our guide on [replying to guest reviews](/blog/reply-to-guest-reviews) covers this.
 4. **Remember preferences.** If a guest loved the corner room, note it for next time. That's the start of a [guest CRM](/blog/homestay-crm-repeat-guests).
 5. **Respect consent.** Only send offers to guests who said yes.
 
@@ -76,4 +76,4 @@ For in-stay problems, don't wait: a quick "Is everything okay with the room?" on
 
 A paper card in the room gets few answers. A Google Form works but sits apart from your guest records. A feedback form linked to each booking tells you who said what, so you can follow up.
 
-[Mehmaaan](/) sends a feedback request to every guest after checkout, records the answers on their guest profile, and invites happy guests to leave a review, so you know exactly which stays went well and which need a call.
+[Mehmaaan](/) sends a feedback request to every guest after checkout, records the answers on their guest profile, and invites every guest to leave a review, so you know exactly which stays went well and which need a call.

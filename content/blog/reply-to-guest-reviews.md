@@ -63,9 +63,9 @@ The guests most likely to review are the very happy and the very unhappy. To hea
 
 1. **Ask at the right moment**: the day after checkout, when the memory is fresh.
 2. **Ask privately first.** Send a short [feedback form](/blog/guest-feedback-form) to every guest.
-3. **Send happy guests to the review page** with a direct link. Fix problems for unhappy guests privately before they post.
+3. **Invite every guest to review you** with a direct link, whatever they told you in private. Google doesn't allow asking only happy guests. Fix the problems you hear about quickly, and reply to any bad review calmly.
 4. **Never pay or offer discounts for reviews.** Platforms prohibit it, and it can get reviews removed.
 
 Our [welcome message templates](/blog/welcome-message-for-guests) include feedback and review requests you can copy.
 
-[Mehmaaan](/) sends a thank-you and feedback request after checkout, then invites guests who rated their stay highly to leave a review, so happy guests are heard and problems reach you first.
+[Mehmaaan](/) sends a thank-you and feedback request after checkout, then invites every guest to leave a public review, so problems reach you first and every guest gets the same chance to be heard.
