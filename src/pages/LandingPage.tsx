@@ -9,6 +9,7 @@ import { asset } from "../lib";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { VIDEOS_PATH } from "../products";
+import { useFloat } from "../useFloat";
 
 
 /* Bold arrow that drifts up-right to nudge the click */
@@ -182,8 +183,8 @@ function HeroPhone({ reduced }: { reduced: boolean }) {
 
   return (
     <div className="m3-hv" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="m3-arch" aria-hidden="true"><div className="m3-arch-jaali" /></div>
-      <div className="m3-phone" role="img" aria-label={`Guest phone, sample screen: ${MOMENTS[step].label}`}>
+      <div className="m3-arch" aria-hidden="true" data-float="-0.12"><div className="m3-arch-jaali" /></div>
+      <div className="m3-phone" data-float="0.04" role="img" aria-label={`Guest phone, sample screen: ${MOMENTS[step].label}`}>
         <div className="m3-notch" />
         <div className="m3-url"><Icon name="link" size={11} />amaltasgrove.mehmaaan.in</div>
         <div className="m3-screens">
@@ -194,18 +195,18 @@ function HeroPhone({ reduced }: { reduced: boolean }) {
           ))}
         </div>
       </div>
-      <div className={`m3-chip m3-chip-wa${step === 0 ? " show" : ""}`}>
+      <div className={`m3-chip m3-chip-wa${step === 0 ? " show" : ""}`} data-float="0.16">
         <div className="from"><i />Amaltas Grove · WhatsApp</div>
         Hi Riya, check in before you arrive and skip the desk 🌿
         <span>amaltasgrove.mehmaaan.in</span>
       </div>
-      <div className={`m3-chip m3-chip-same${step === 1 ? " show" : ""}`}>
+      <div className={`m3-chip m3-chip-same${step === 1 ? " show" : ""}`} data-float="0.16">
         <strong>Checked in. Welcome!</strong>Their stay guide opens: Wi-Fi, rules, menus, help.
       </div>
-      <div className={`m3-chip m3-chip-req${step === 2 ? " show" : ""}`}>
+      <div className={`m3-chip m3-chip-req${step === 2 ? " show" : ""}`} data-float="0.16">
         <span className="dot" /><div><strong>New request · Bonfire &amp; BBQ</strong>₹1,800 · Pool Villa 3</div><em>Confirm</em>
       </div>
-      <div className={`m3-chip m3-chip-back${step === 3 ? " show" : ""}`}>
+      <div className={`m3-chip m3-chip-back${step === 3 ? " show" : ""}`} data-float="0.16">
         <strong>Guest CRM</strong>New Year offer sent to 128 past guests.
       </div>
       <div className="m3-steps" role="tablist" aria-label="Guest journey">
@@ -283,7 +284,7 @@ function CheckinMock({ reduced }: { reduced: boolean }) {
     ["Ready for your review", "Accept or ask for changes", "check"],
   ];
   return (
-    <div className={`m4-ci${go ? " go" : ""}`} ref={ref} role="img" aria-label="Sample check-in timeline for one booking">
+    <div className={`m4-ci${go ? " go" : ""}`} ref={ref} data-float="0.05" role="img" aria-label="Sample check-in timeline for one booking">
       <div className="m4-ci-top">
         <div><small>Booking AG0142 · 31 Dec – 2 Jan</small><b>Riya Sharma</b></div>
         <span className="m4-ci-status">Needs review</span>
@@ -313,19 +314,19 @@ function DeskScene() {
     <div className="m4-desk" aria-label="Checking in the old way: a paper register at the desk at 11:42 at night">
       <div className="m4-desk-lamp" aria-hidden="true" />
       <div className="m4-clock"><span aria-hidden="true"><i className="h" /><i className="m" /></span><div><b>11:42 PM</b><small>and you’re still at the desk</small></div></div>
-      <div className="m4-queue">
+      <div className="m4-queue" data-float="0.04">
         <span className="m4-q-ic" aria-hidden="true"><Icon name="users" size={16} /></span>
         <div><b>3 guests at reception</b><small><i className="m4-pulse" aria-hidden="true" />Waited 10 min, still no keys</small></div>
         <span className="m4-q-key" aria-hidden="true"><Icon name="key" size={16} /></span>
       </div>
-      <div className="m4-register" aria-hidden="true">
+      <div className="m4-register" aria-hidden="true" data-float="0.05">
         <b>Guest register</b>
         <div className="m4-reg-head"><span>Name</span><span>From</span><span>ID no.</span><span>Sign</span></div>
         {rows.map((r, i) => <div className="m4-reg-row" key={i}>{r.map((c, j) => <span key={j}>{c}</span>)}</div>)}
         <svg className="m4-reg-x" viewBox="0 0 300 200" preserveAspectRatio="none"><path d="M18 30 L282 176" /><path d="M282 26 L18 180" /></svg>
       </div>
-      <div className="m4-copy" aria-hidden="true"><Icon name="shield" size={14} />Photocopy of ID?<small>Machine’s out of paper</small></div>
-      <div className="m4-stamp">Not anymore.</div>
+      <div className="m4-copy" aria-hidden="true" data-float="0.11"><Icon name="shield" size={14} />Photocopy of ID?<small>Machine’s out of paper</small></div>
+      <div className="m4-stamp" data-float="0.05">Not anymore.</div>
     </div>
   );
 }
@@ -576,21 +577,23 @@ function PortalShowcase({ head }: { head: ReactNode }) {
             type="button"
             data-name={c.name}
             className={`m4-comp${active === c.name ? " on" : ""}`}
-            style={{ ["--r" as string]: `${c.r * 0.6}deg`, ["--d" as string]: `${(i % 7) * 0.6}s` }}
+            data-float={[0.05, 0.11, 0.07, 0.13][i % 4]}
+            data-float-wide=""
+            style={{ ["--r" as string]: `${c.r * 0.6}deg` }}
             onClick={() => pick(c)}
           >
             {c.photo ? <Photo id={c.photo} w={160} className="m4-comp-ph" /> : <span className="m4-comp-ic"><Icon name={c.icon} size={15} /></span>}
             <span><b>{c.name}</b><small>{c.note}</small></span>
           </button>
         ))}
-        <div className="m4-comp m4-more" style={{ ["--r" as string]: "-1deg", ["--d" as string]: "1.2s" }}>
+        <div className="m4-comp m4-more" data-float="0.09" data-float-wide="" style={{ ["--r" as string]: "-1deg" }}>
           <span className="m4-comp-ic"><Icon name="plus" size={15} /></span>
           <span><b>And many more…</b><small>Anything your stay offers</small></span>
         </div>
       </div>
       </div>
       <div className="m4-b-preview">
-        <div className="m3-phone m4-phone">
+        <div className="m3-phone m4-phone" data-float="0.05">
           <div className="m3-notch" />
           <div className="m4-pv">
             <div className={`m4-pv-head${hl("brand")}`}><span className="m3-logo">AG</span><b>Amaltas Grove</b><span className="m4-pv-req"><Icon name="inbox" size={14} />{req.length ? <i>{req.length}</i> : null}</span></div>
@@ -689,7 +692,7 @@ function CampaignDemo({ reduced }: { reduced: boolean }) {
   const sent = phase === "sent";
   return (
     <div className="m4-crm" ref={ref} data-rv>
-      <div className="m4-camp">
+      <div className="m4-camp" data-float="0.03">
         <div className="m4-camp-tabs" role="tablist" aria-label="Campaign examples">
           {CAMPAIGNS.map((x, i) => <button key={x.tab} type="button" role="tab" aria-selected={i === ci} className={i === ci ? "on" : ""} onClick={() => choose(i)}>{x.tab}</button>)}
         </div>
@@ -711,7 +714,7 @@ function CampaignDemo({ reduced }: { reduced: boolean }) {
           <span className={`m4-tap${press ? " go" : ""}`} aria-hidden="true" />
         </div>
       </div>
-      <div className="m4-replies">
+      <div className="m4-replies" data-float="0.09">
         <div className="m4-stats">
           <span><b>{sent ? c.count : 0}</b>Delivered</span>
           <span><b>{sent ? Math.min(c.count, Math.round(c.count * 0.48) + shown * Math.max(1, Math.round(c.count / 12))) : 0}</b>Read</span>
@@ -805,6 +808,7 @@ export function LandingPage({ startOpen = false }: { startOpen?: boolean }) {
   const [open, setOpen] = useState(startOpen || params.get("register") === "1");
   const reduced = useReducedMotion();
   useReveal();
+  useFloat(reduced);
 
   useEffect(() => {
     if (params.get("register") === "1") setOpen(true);
@@ -851,7 +855,7 @@ export function LandingPage({ startOpen = false }: { startOpen?: boolean }) {
             <p className="m4-trust-lead">Good hosting is personal. Your guest information should be treated that way, too.</p>
             <p className="m4-promise">Mehmaaan · Our promise</p>
           </div>
-          <div className="m4-door" aria-hidden="true">
+          <div className="m4-door" aria-hidden="true" data-float="0.08">
             <svg viewBox="0 0 360 420" fill="none">
               <path d="M0 420V180A180 180 0 0 1 360 180V420" stroke="#F8F5EF" strokeOpacity="0.22" />
               <path d="M24 420V180A156 156 0 0 1 336 180V420" stroke="#F8F5EF" strokeOpacity="0.4" />
@@ -866,9 +870,9 @@ export function LandingPage({ startOpen = false }: { startOpen?: boolean }) {
       <section className="mv-cta">
         <p className="mh-kicker">Speak to an expert</p>
         <div className="m4-cta-title">
-          <img className="m4-orn" src={asset("/landing/usp-left.svg")} alt="" />
+          <img className="m4-orn" data-float="0.1" src={asset("/landing/usp-left.svg")} alt="" />
           <h2>Welcome them once. <em>Welcome them back.</em></h2>
-          <img className="m4-orn r" src={asset("/landing/usp-left.svg")} alt="" />
+          <img className="m4-orn r" data-float="-0.1" src={asset("/landing/usp-left.svg")} alt="" />
         </div>
         <p className="mv-cta-sub">Web check-in, guest portal, extras and guest CRM on one plan.</p>
         <div className="mh-actions">
