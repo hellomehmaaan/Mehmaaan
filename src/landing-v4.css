@@ -301,12 +301,10 @@
   border: 1px solid #e6e0d5; border-radius: 12px; background: #fff; text-align: left; cursor: default;
   box-shadow: 0 14px 28px -22px rgba(35,63,53,.55);
   transform: rotate(var(--r)); transition: transform .35s cubic-bezier(.2,.8,.2,1.2), box-shadow .35s, border-color .3s;
-  animation: m4-bob 6s ease-in-out var(--d) infinite;
   font-family: "DM Sans", sans-serif;
 }
 .m4-comp:not(.deco) { cursor: pointer; }
 .m4-comp:hover, .m4-comp:focus-visible, .m4-comp.on { transform: rotate(0deg) scale(1.06); box-shadow: 0 20px 36px -22px rgba(35,63,53,.7); border-color: var(--t); z-index: 2; outline: none; animation-play-state: paused; }
-@keyframes m4-bob { 50% { translate: 0 -6px; } }
 .m4-comp b { display: block; font-size: 13px; color: var(--g); }
 .m4-comp small { display: block; font-size: 11px; color: #8a8f86; margin-top: 1px; }
 .m4-comp-ic { width: 34px; height: 34px; flex: none; border-radius: 9px; display: grid; place-items: center; background: #f3e4db; color: var(--t); }
@@ -686,3 +684,7 @@
 .m4-pv-scroll { overflow-y: hidden; overscroll-behavior: auto; touch-action: pan-y; }
 .mh a.mv-try { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 15px; font-weight: 600; color: #a4583c; }
 .mh a.mv-try:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* v6: mockup pieces float gently on scroll (src/useFloat.ts; it replaces the block cards' constant bobbing) */
+[data-float] { will-change: translate; }
+@media (max-width: 860px) { .m4-crm { grid-template-columns: minmax(0, 1fr); } }

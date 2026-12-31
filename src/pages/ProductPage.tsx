@@ -7,6 +7,7 @@ import { VideoCard } from "../VideoCard";
 import { SiteFooter } from "../SiteFooter";
 import { EarlyAccessModal } from "./EarlyAccessModal";
 import { CheckinSection, Count, CrmSection, ExtrasSection, useReducedMotion, useReveal } from "./LandingPage";
+import { useFloat } from "../useFloat";
 import "../landing.css";
 import "../landing-v2.css";
 import "../landing-v3.css";
@@ -46,6 +47,7 @@ export function ProductPage() {
 function ProductView({ product }: { product: Product }) {
   const navigate = useNavigate();
   useReveal();
+  useFloat(useReducedMotion());
   useEffect(() => {
     document.title = product.seo.title;
   }, [product]);
