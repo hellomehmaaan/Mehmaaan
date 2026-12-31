@@ -16,6 +16,8 @@ import { DataPolicyPage } from "./pages/DataPolicyPage";
 import { FaqPage } from "./pages/FaqPage";
 import { ProductPage } from "./pages/ProductPage";
 import { VideosPage } from "./pages/VideosPage";
+import { ToursPage } from "./pages/ToursPage";
+import { TourPlayer } from "./pages/TourPlayer";
 
 function PropertyRoute() {
   const { id } = useParams();
@@ -51,6 +53,8 @@ export function App() {
       <Route path="/early-access" element={<DemoPage />} />
       <Route path="/products/:slug" element={<ProductPage />} />
       <Route path="/how-it-works" element={<VideosPage />} />
+      <Route path="/tour" element={<ToursPage />} />
+      <Route path="/tour/:slug" element={<TourPlayer />} />
       <Route path="/your-data" element={<DataPolicyPage />} />
       <Route path="/faq" element={<FaqPage />} />
       <Route path="/privacy" element={<Navigate to="/your-data" replace />} />

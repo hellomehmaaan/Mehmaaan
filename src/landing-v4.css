@@ -682,6 +682,8 @@
 }
 @media (min-width: 861px) { .m4-checkin .m4-ci-facts { margin-top: -16px; } }
 .m4-pv-scroll { overflow-y: hidden; overscroll-behavior: auto; touch-action: pan-y; }
+.mh a.mv-try { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 15px; font-weight: 600; color: #a4583c; }
+.mh a.mv-try:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* v6: mockup pieces float gently on scroll (src/useFloat.ts; it replaces the block cards' constant bobbing) */
 [data-float] { will-change: translate; }
