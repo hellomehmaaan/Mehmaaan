@@ -69,7 +69,7 @@ function Icon({ name, size = 18 }: { name: string; size?: number }) {
 }
 
 /* Adds .in to [data-rv] elements as they scroll into view */
-function useReveal() {
+export function useReveal() {
   useEffect(() => {
     document.querySelector(".m3")?.classList.add("rv-on");
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-rv]"));
@@ -85,7 +85,7 @@ function useReveal() {
   }, []);
 }
 
-function useReducedMotion() {
+export function useReducedMotion() {
   const [r, setR] = useState(false);
   useEffect(() => {
     const m = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -233,7 +233,7 @@ function Photo({ id, alt = "", className = "", w }: { id: string; alt?: string; 
 }
 
 /* Counts up to a number when it scrolls into view */
-function Count({ to, prefix = "", suffix = "", decimals = 0, reduced }: { to: number; prefix?: string; suffix?: string; decimals?: number; reduced: boolean }) {
+export function Count({ to, prefix = "", suffix = "", decimals = 0, reduced }: { to: number; prefix?: string; suffix?: string; decimals?: number; reduced: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [v, setV] = useState(to);
   useEffect(() => {
@@ -729,6 +729,73 @@ function CampaignDemo({ reduced }: { reduced: boolean }) {
   );
 }
 
+/* ---------------- Product sections: on the home page and at the top of each product page ---------------- */
+
+type SectionProps = { reduced: boolean; kicker?: ReactNode };
+
+export function CheckinSection({ reduced, kicker }: SectionProps) {
+  return (
+    <section className="mh-split m3-story m4-checkin" id="checkin">
+      <div data-rv>
+        {kicker ?? <p className="mh-kicker">Web check-in · The moments before the welcome</p>}
+        <h2>They’ve travelled enough. <em>Don’t make check-in another task.</em></h2>
+        <p className="m4-sub">After a long journey, guests want to put their bags down, not fill out forms. And you shouldn’t have to be available at night to collect IDs. Mehmaaan moves check-in to their phone, before arrival.</p>
+      </div>
+      <div className="m4-ci-wrap" data-rv>
+        <DeskScene />
+        <CheckinMock reduced={reduced} />
+      </div>
+      <div className="m3-facts m4-impact m4-ci-facts" data-rv>
+        <span><b><Count to={500} suffix="+" reduced={reduced} /></b>operational hours eliminated annually</span>
+        <span><b><Count to={100} suffix="%" reduced={reduced} /></b>compliant guest records</span>
+        <span><b><Count to={0} suffix="%" reduced={reduced} /></b>data leaks</span>
+        <span><b><Count to={21} prefix="+" suffix="%" reduced={reduced} /></b>increase in NPS</span>
+      </div>
+    </section>
+  );
+}
+
+export function ExtrasSection({ reduced, kicker }: SectionProps) {
+  return (
+    <section className="m3-studio-sec m4-portal" id="portal">
+      <div className="mv-wrap">
+        <PortalShowcase
+          head={
+            <div className="m4-portal-head">
+              {kicker ?? <p className="mh-kicker">Guest portal &amp; extras · Mehmaaan Studio</p>}
+              <Curate reduced={reduced} />
+              <p className="m4-portal-sub">Answer every question before it’s asked. <em>Sell every extra they’d buy elsewhere.</em></p>
+            </div>
+          }
+        />
+        <div className="m3-facts m4-impact m4-impact-3" data-rv>
+          <span><b><Count to={74} suffix="%" reduced={reduced} /></b>of guests check in online before they arrive</span>
+          <span><b><Count to={23.5} decimals={1} prefix="₹" suffix="K" reduced={reduced} /></b>revenue uplift per month</span>
+          <span><b><Count to={18} prefix="+" suffix="%" reduced={reduced} /></b>extra revenue from upgrades, rentals and partner tie-ups</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function CrmSection({ reduced, kicker, facts }: SectionProps & { facts?: ReactNode }) {
+  return (
+    <section className="m4-crm-sec" id="crm">
+      <div className="mv-wrap">
+        <div className="m3-head m3-head-split" data-rv>
+          <div>
+            {kicker ?? <p className="mh-kicker">Guest CRM · Long after they leave</p>}
+            <h2>Guests leave. <em>Your welcome doesn’t.</em></h2>
+          </div>
+          <p className="m4-sub">Their numbers used to sit in OTA inboxes. Now every check-in builds a guest profile, and one warm message for any occasion, a festive eve, a monsoon offer or their anniversary, brings them back, booked direct with you.</p>
+        </div>
+        <CampaignDemo reduced={reduced} />
+        {facts}
+      </div>
+    </section>
+  );
+}
+
 /* ---------------- Page ---------------- */
 
 export function LandingPage({ startOpen = false }: { startOpen?: boolean }) {
@@ -771,58 +838,9 @@ export function LandingPage({ startOpen = false }: { startOpen?: boolean }) {
 
       <div className="mv-toran m4-toran-sand" aria-hidden="true" />
 
-      {/* Web check-in */}
-      <section className="mh-split m3-story m4-checkin" id="checkin">
-        <div data-rv>
-          <p className="mh-kicker">Web check-in · The moments before the welcome</p>
-          <h2>They’ve travelled enough. <em>Don’t make check-in another task.</em></h2>
-          <p className="m4-sub">After a long journey, guests want to put their bags down, not fill out forms. And you shouldn’t have to be available at night to collect IDs. Mehmaaan moves check-in to their phone, before arrival.</p>
-        </div>
-        <div className="m4-ci-wrap" data-rv>
-          <DeskScene />
-          <CheckinMock reduced={reduced} />
-        </div>
-        <div className="m3-facts m4-impact m4-ci-facts" data-rv>
-          <span><b><Count to={500} suffix="+" reduced={reduced} /></b>operational hours eliminated annually</span>
-          <span><b><Count to={100} suffix="%" reduced={reduced} /></b>compliant guest records</span>
-          <span><b><Count to={0} suffix="%" reduced={reduced} /></b>data leaks</span>
-          <span><b><Count to={21} prefix="+" suffix="%" reduced={reduced} /></b>increase in NPS</span>
-        </div>
-      </section>
-
-      {/* Guest portal & extras */}
-      <section className="m3-studio-sec m4-portal" id="portal">
-        <div className="mv-wrap">
-          <PortalShowcase
-            head={
-              <div className="m4-portal-head">
-                <p className="mh-kicker">Guest portal &amp; extras · Mehmaaan Studio</p>
-                <Curate reduced={reduced} />
-                <p className="m4-portal-sub">Answer every question before it’s asked. <em>Sell every extra they’d buy elsewhere.</em></p>
-              </div>
-            }
-          />
-          <div className="m3-facts m4-impact m4-impact-3" data-rv>
-            <span><b><Count to={74} suffix="%" reduced={reduced} /></b>of guests check in online before they arrive</span>
-            <span><b><Count to={23.5} decimals={1} prefix="₹" suffix="K" reduced={reduced} /></b>revenue uplift per month</span>
-            <span><b><Count to={18} prefix="+" suffix="%" reduced={reduced} /></b>extra revenue from upgrades, rentals and partner tie-ups</span>
-          </div>
-        </div>
-      </section>
-
-      {/* CRM */}
-      <section className="m4-crm-sec" id="crm">
-        <div className="mv-wrap">
-          <div className="m3-head m3-head-split" data-rv>
-            <div>
-              <p className="mh-kicker">Guest CRM · Long after they leave</p>
-              <h2>Guests leave. <em>Your welcome doesn’t.</em></h2>
-            </div>
-            <p className="m4-sub">Their numbers used to sit in OTA inboxes. Now every check-in builds a guest profile, and one warm message for any occasion, a festive eve, a monsoon offer or their anniversary, brings them back, booked direct with you.</p>
-          </div>
-          <CampaignDemo reduced={reduced} />
-        </div>
-      </section>
+      <CheckinSection reduced={reduced} />
+      <ExtrasSection reduced={reduced} />
+      <CrmSection reduced={reduced} />
 
       <section className="m4-trust" id="trust">
         <div className="mv-jaali mv-trust-jaali" aria-hidden="true" />
