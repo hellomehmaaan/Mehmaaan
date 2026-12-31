@@ -234,7 +234,7 @@
 @media (max-width: 860px) {
   .m4-builder { grid-template-columns: 1fr; }
   .m4-b-preview { order: -1; margin-bottom: 20px; }
-  .m4-crm { grid-template-columns: 1fr; }
+  .m4-crm { grid-template-columns: minmax(0, 1fr); }
   .m4-checkin { padding-left: 24px; padding-right: 24px; }
   .m4-ci { position: relative; left: auto; margin: -80px 16px 0; width: auto; }
   .m4-ci-wrap { padding-bottom: 30px; }
